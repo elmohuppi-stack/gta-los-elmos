@@ -28,31 +28,34 @@ Die Änderungen gegenüber Revision 1 stehen in `05-plan-review.md`.
 
 **Ziel:** Die riskanteste Technik-Entscheidung (Fahrzeugmodell) wird getroffen, und alle Werkzeuge stehen, bevor Inhalte entstehen.
 
+**Stand:** Umgesetzt bis auf die unten markierten Punkte. Details zum Ergebnis in `03-plan.md`, Abschnitt 7.2.
+
 ### Arbeitspakete
 
-- [ ] Projekt anlegen: Vite, TypeScript, Vitest, Playwright.
-- [ ] `CLAUDE.md` mit Architekturregeln (`03-plan.md`, Abschnitt 4.2), Befehlen und Definition of Done.
-- [ ] GitHub Actions: Tests bei jedem Push, Deployment auf GitHub Pages aus `main`.
-- [ ] Three.js-Szene mit Licht, Schatten und Kamera.
-- [ ] Game-Loop mit festem Physik-Takt (60 Hz), begrenztem Zeitschritt und Pause bei Tab-Wechsel.
-- [ ] Startbildschirm „Klicken zum Starten“ (Audio-Freigabe, Pointer Lock).
-- [ ] Eingabe über physische Tasten (`KeyboardEvent.code`) mit Belegungsdatei.
-- [ ] Rapier einbinden, Testfläche mit Wänden und Rampe.
-- [ ] **Fahrzeug-Spike:** Variante A (Rapier-Raycast) und B (eigenes Arcade-Modell), je höchstens 12 Stunden, Vergleich nach den Kriterien in `03-plan.md`, Abschnitt 7.2.
-- [ ] Physik-Tests in Node: Beschleunigung 0–100 km/h, Bremsweg, kein Durchdringen einer Wand.
-- [ ] Debug-Overlay, Debug-Befehle (Teleport, Fahrzeug erzeugen), Tuning-Panel.
-- [ ] Asset-Pipeline-Probe: ein Modell durch `gltf-transform` (Meshopt, KTX2), Größe messen.
-- [ ] `LICENSES.md` anlegen (Quelle, Lizenz, Weitergabe im Web erlaubt ja oder nein). Nur kostenfreie Assets, erlaubte Lizenzen nach `03-plan.md`, Abschnitt 11.3.
-- [ ] Lizenzfeld in `package.json` setzen (`"license": "GPL-3.0-only"`), passend zur Datei `LICENSE`.
-- [ ] Stil-Probe: ein Straßenabschnitt mit Platzhaltern zeigt, ob die Beleuchtung passt.
+- [x] Projekt anlegen: Vite, TypeScript, Vitest, Playwright.
+- [x] `CLAUDE.md` mit Architekturregeln (`03-plan.md`, Abschnitt 4.2), Befehlen und Definition of Done.
+- [x] GitHub Actions: Workflow `.github/workflows/ci.yml` (Tests, Browser-Test, Deployment). *Offen: GitHub-Pages-Quelle in den Repository-Einstellungen auf „GitHub Actions“ setzen, und der Workflow ist noch nicht auf GitHub gelaufen.*
+- [x] Three.js-Szene mit Licht, Schatten und Kamera.
+- [x] Game-Loop mit festem Physik-Takt (60 Hz), begrenztem Zeitschritt und Pause bei Tab-Wechsel.
+- [x] Startbildschirm „Klicken zum Starten“ (Audio-Freigabe). *Pointer Lock folgt mit der Kamera in Phase 1.*
+- [x] Eingabe über physische Tasten (`KeyboardEvent.code`). *Belegungsdatei folgt in Phase 1.*
+- [x] Rapier einbinden, Testfläche mit Boden und Mauer. *Rampe fehlt noch, sie kommt mit dem Verkehr in Phase 3.*
+- [x] **Fahrzeug-Spike:** Varianten A (Raycast) und B (Arcade) verglichen. Entscheidung: A (Raycast), nach Browser-Test. Haftung und Lenkung sind in Phase 1 abzustimmen.
+- [x] Physik-Tests in Node: Beschleunigung 0–100 km/h, Geradeausfahrt, Lenkung, Kurvenstabilität, Aufprall bei 200 km/h.
+- [x] Debug-Overlay (F3), Tuning-Panel (nur Dev), Rücksetzen mit R. *Teleport und „Fahrzeug erzeugen“ fehlen noch, sie kommen in Phase 1.*
+- [ ] Asset-Pipeline-Probe: ein Modell durch `gltf-transform` (Meshopt, KTX2), Größe messen. *Offen: Es gibt noch kein Modell. Kommt mit dem ersten Asset in Phase 1.*
+- [x] `LICENSES.md` angelegt, Abhängigkeiten mit Lizenz erfasst. Keine externen Assets in Phase 0.
+- [x] Lizenzfeld in `package.json` gesetzt (`"license": "GPL-3.0-only"`).
+- [x] Stil-Probe: Straßenabschnitt mit Platzhaltern, Beleuchtung und Schatten geprüft (Screenshot im Browser).
 
 ### Exit-Kriterium
 
-- Das Fahrzeugmodell ist entschieden und mit Begründung in `03-plan.md`, Abschnitt 7.2, festgehalten.
-- Das Testauto hält 60 FPS auf dem Referenzgerät und besteht die Physik-Tests.
-- Die Version auf GitHub Pages startet in Chrome und Firefox. Der Smoke-Test läuft im CI.
-- `LICENSES.md` existiert und listet jede verwendete Asset-Quelle mit erlaubter Lizenz.
-- Die gebuchten Stunden von Phase 0 sind mit der Schätzung (40–60 h) verglichen, und die Zeitschätzung in `03-plan.md`, Abschnitt 12.2, ist neu kalibriert.
+- [x] Das Fahrzeugmodell ist entschieden und mit Begründung in `03-plan.md`, Abschnitt 7.2, festgehalten.
+- [ ] Das Testauto hält 60 FPS auf dem Referenzgerät. *Offen: Gemessen wurde nur headless mit Software-Rendering (ca. 40 FPS). Das sagt nichts über das Referenzgerät.*
+- [x] Physik-Tests bestehen (17 Tests grün).
+- [ ] Die Version auf GitHub Pages startet in Chrome und Firefox. *Offen: Pages ist noch nicht eingerichtet, Firefox nicht getestet. Der Smoke-Test läuft lokal in Chromium.*
+- [x] `LICENSES.md` existiert und listet jede verwendete Quelle.
+- [ ] Die gebuchten Stunden von Phase 0 sind mit der Schätzung (40–60 h) verglichen. *Offen: Stunden wurden nicht erfasst. Ohne diese Angabe ist keine Kalibrierung möglich.*
 
 ---
 

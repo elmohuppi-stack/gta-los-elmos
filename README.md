@@ -2,7 +2,7 @@
 
 Ein kleines 3D-Open-World-Spiel für den Browser. Du bist neu in einer kompakten, lebendigen Stadt: Du fährst herum, nimmst Aufträge an, verdienst Geld, kaufst Autos und wirst von der Polizei gejagt. Die Polizei muss dich suchen, und du kannst dich verstecken.
 
-> **Status: Konzeptphase (Revision 2).** Es gibt bisher Dokumente, aber noch keinen Code. Die Entwicklung beginnt mit Phase 0.
+> **Status: Phase 0 (Fundament) weitgehend umgesetzt.** Es gibt eine Testszene mit zwei Fahrzeugmodellen, Tests und ein CI. Das Spiel ist noch nicht spielbar. Die offenen Punkte stehen in [docs/04-implementierungsphasen.md](docs/04-implementierungsphasen.md).
 
 Das Spiel gehört zum Genre der Open-World-Spiele mit Fahrzeugen und Fahndung. Es ist nicht mit Rockstar Games oder der GTA-Reihe verbunden. Namen, Figuren, Städte und Marken daraus werden nicht übernommen.
 
@@ -75,7 +75,18 @@ Details und Begründungen stehen in [docs/03-plan.md](docs/03-plan.md), Abschnit
 
 ## Steuerung
 
-Noch nicht festgelegt. Die Belegung wird in Phase 0 als Datei angelegt und in Phase 6 im Spiel änderbar.
+Stand Phase 0 (Testszene):
+
+| Taste | Funktion |
+|---|---|
+| W / Pfeil hoch | Gas |
+| S / Pfeil runter | Bremse |
+| A, D / Pfeil links, rechts | Lenken |
+| Leertaste | Handbremse |
+| R | Auto zurücksetzen |
+| F3 | Debug-Anzeige (FPS, Draw Calls, Dreiecke) |
+
+Die endgültige Belegung kommt in Phase 1 als Datei und ist in Phase 6 im Spiel änderbar.
 
 ---
 
@@ -84,10 +95,11 @@ Noch nicht festgelegt. Die Belegung wird in Phase 0 als Datei angelegt und in Ph
 ```
 gta-los-elmos/
   README.md
-  CLAUDE.md            Regeln für KI-gestützte Entwicklung (ab Phase 0)
-  LICENSES.md          Lizenzen aller Assets (ab Phase 0)
+  CLAUDE.md            Regeln für KI-gestützte Entwicklung
+  LICENSE, LICENSES.md Lizenz des Codes und Lizenzen der Abhängigkeiten und Assets
   docs/                Vision, Plan, Phasen, Reviews
-  src/                 Quellcode (ab Phase 0)
+  src/                 Quellcode (engine, physics, vehicles, render)
+  tests/               Logik-, Physik- und Browser-Tests
   data/                Stadt-Raster, Fahrzeuge, Missionen, Balancing, Texte (ab Phase 1)
 ```
 
@@ -95,14 +107,19 @@ gta-los-elmos/
 
 ## Erste Schritte
 
-Sobald Phase 0 umgesetzt ist, wird das Projekt so gestartet:
+Voraussetzung: Node.js 22 (siehe `.nvmrc`).
 
 ```bash
 npm install
-npm run dev
+npm run dev          # Entwicklungsserver
+npm run typecheck    # Typprüfung
+npm test             # Logik- und Physik-Tests
+npm run build        # Produktionsbuild in dist/
+npx playwright install chromium   # einmalig, für den Browser-Test
+npm run test:e2e     # Browser-Test gegen den Build (vorher npm run build)
 ```
 
-Die Befehle existieren noch nicht. Sie werden beim Anlegen des Projekts in Phase 0 eingerichtet.
+Im Entwicklungsmodus gibt es ein Tuning-Panel für die Fahrzeugwerte. Standard ist das Raycast-Modell (A). Mit der Taste T oder `?variant=arcade` wechselst du zum Arcade-Modell (B).
 
 ---
 

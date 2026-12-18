@@ -284,7 +284,39 @@ Das Fahrgefühl ist die wichtigste Säule. Deshalb werden in Phase 0 zwei Varian
 | Parameter | Die drei Fahrzeuge aus Phase 1 fühlen sich nur durch Parameter unterschiedlich an |
 | Testbarkeit | Beschleunigung und Bremsweg in Node messbar |
 
-Die Entscheidung wird mit Begründung in diesem Abschnitt festgehalten.
+**Messergebnisse (Stand Phase 0, Tests in Node, `tests/physics/vehicle-spike.test.ts`):**
+
+| Messung | A: Raycast | B: Arcade |
+|---|---|---|
+| 0–100 km/h bei Vollgas (ohne Mauer) | 15,2 s | 16,2 s |
+| Tempo nach 40 s Vollgas (Cap 140 km/h) | 113,8 km/h | 133,6 km/h |
+| Lenkung 3 s bei Gas 0,6, seitlicher Versatz | 11,0 m | 16,7 m |
+| Kurve bei ~100 km/h, Vollausschlag 4 s: maximale Neigung | 5,1° | 0° |
+| Tempo nach der Kurve | 44 km/h (Grip-Verlust) | 105 km/h |
+| Aufprall bei 200 km/h: Durchdringung | keine (Abstand 1,7 m) | keine (Abstand 0,8 m) |
+| Tempo nach dem Aufprall | 7 km/h | 0 km/h |
+
+**Wichtige Erkenntnisse:**
+
+- **Variante A kippt mit dem Startwert Reifen-Haftung 10,5 um** (180° Neigung, Auto steht auf dem Dach). Erst mit 4 kippt es nicht mehr, verliert dann aber in der Kurve fast die Hälfte seiner Geschwindigkeit. Das Fahrverhalten reagiert stark auf eine einzige Größe, und die Abstimmung wäre aufwendig.
+- **Variante B braucht eine Ausnahme:** Die Bodenreibung wird auf 0 gesetzt (Min-Regel). Sonst bremst die Reibung das Auto stärker, als die Beschleunigung es antreibt, und es kommt gar nicht erst in Fahrt.
+- **Ein Fehler in B wurde beim Test gefunden:** Nach dem Aufprall fuhr das Auto rückwärts weiter, weil Gas bei negativer Geschwindigkeit nicht bremste. Behoben: Gas bremst bei Rückwärtsfahrt bis zum Stillstand. Echtes Rückwärtsfahren fehlt noch.
+
+**Nicht gemessen:** Handbremse (Kriterium „kontrolliertes Rutschen“) und die Parameter-Unterschiede zwischen den Fahrzeugtypen. Beides ist Phase 1.
+
+**Entscheidung: Variante A (Raycast), mit Haftung 4.** Stand nach Browser-Test durch den Projektinhaber.
+
+Begründung: Im Browser-Test hat der Projektinhaber Variante A (Raycast) klar bevorzugt. Die Messungen in Node sprechen eher für B (B erfüllt alle Kriterien ohne Grip-Abstimmung). Die Entscheidung folgt dem Fahrgefühl im Browser, weil das Fahrgefühl die wichtigste Säule ist (`02-vision.md`, Abschnitt 5).
+
+Bekannte Schwächen von A, die wir in Phase 1 nachbessern:
+
+1. **Haftung ist empfindlich:** Bei 10,5 kippt das Auto in der Kurve um. Der Wert 4 verhindert das, kostet aber Tempo in der Kurve (100 → 44 km/h in der Messung).
+2. **Lenkung ist nicht geschwindigkeitsabhängig:** Bei hohem Tempo wirkt Vollausschlag zu scharf. Eine Lenkgrenze nach Tempo wäre der nächste Schritt.
+3. **Die Anzeige zeigt keine Federung und keine rotierenden Räder.** Das Fahrverhalten ist sichtbar, die Physik der Räder aber nicht.
+
+Variante B (Arcade) bleibt im Code und ist mit `?variant=arcade` oder der Taste T erreichbar. Sie ist der Rückfall, falls A in Phase 1 nicht zu stabilisieren ist.
+
+**Offen:** Die Messungen laufen headless in Node, das Fahrgefühl wurde im Browser beurteilt. Die Abstimmung der Haftung und Lenkung in Phase 1 ist der nächste Schritt.
 
 ### 7.3 Schaden und Missgeschicke
 

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Small City</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1f2a; font-family: system-ui, sans-serif; color: #f2f2f2; }
+      canvas { display: block; }
+      #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10, 12, 18, 0.85); z-index: 10; }
+      #start .panel { text-align: center; max-width: 480px; padding: 24px; }
+      #start h1 { margin: 0 0 8px; font-size: 40px; }
+      #start p { color: #c8ccd6; }
+      #start button { font: inherit; font-size: 18px; padding: 12px 24px; border: 0; border-radius: 6px; background: #f2b134; color: #1b1f2a; cursor: pointer; }
+      #hud { position: fixed; left: 12px; bottom: 12px; font-size: 16px; background: rgba(0,0,0,0.45); padding: 8px 12px; border-radius: 6px; pointer-events: none; }
+      #debug { position: fixed; right: 12px; top: 12px; font: 12px/1.5 ui-monospace, Menlo, monospace; background: rgba(0,0,0,0.6); padding: 8px 10px; border-radius: 6px; white-space: pre; pointer-events: none; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div id="start">
+      <div class="panel">
+        <h1>Small City</h1>
+        <p>Arbeitstitel · Phase 0: Fahrzeug-Spike</p>
+        <p>WASD oder Pfeiltasten: fahren · Leertaste: Handbremse · R: zurücksetzen · T: Variante wechseln (A Raycast / B Arcade) · F3: Debug</p>
+        <button id="start-btn">Klicken zum Starten</button>
+      </div>
+    </div>
+    <div id="hud" hidden></div>
+    <div id="debug" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
