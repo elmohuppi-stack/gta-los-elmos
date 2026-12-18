@@ -272,7 +272,7 @@ Das Fahrgefühl ist die wichtigste Säule. Deshalb werden in Phase 0 zwei Varian
 - **A:** Rapier-Raycast-Fahrzeug (Räder als Strahlen, Federung durch die Physik).
 - **B:** Eigenes Arcade-Modell. Rapier wird nur für Kollisionen genutzt, Fahrverhalten ist eigener Code.
 
-**Timebox:** höchstens zwei Arbeitstage pro Variante.
+**Timebox:** höchstens 12 Stunden pro Variante (etwa eine Woche bei 10 Stunden pro Woche).
 
 **Kriterien:**
 
@@ -413,17 +413,47 @@ Alle Tests laufen bei jedem Push in GitHub Actions. Rendering wird nicht automat
 
 ## 11. Offene Entscheidungen
 
+### 11.1 Entschieden
+
+| # | Frage | Entscheidung (2026-12-18) |
+|---|---|---|
+| 1 | Wie viele Stunden pro Woche stehen zur Verfügung? | **10 Stunden pro Woche.** Zeitschätzung in Abschnitt 12.2. |
+| 2 | Lizenz für den Code? | **GPL-3.0** (wie im Projekt `benzin-preise`). Text in `LICENSE`. Details in Abschnitt 11.3. |
+| 3 | Asset-Budget: kostenpflichtige Packs erlaubt? | **Nein.** Nur kostenfreie Assets, deren Lizenz die Weitergabe im Web erlaubt. Details in Abschnitt 11.3. |
+
+### 11.2 Offen
+
 | # | Frage | Bis wann | Standard, falls keine Antwort |
 |---|---|---|---|
-| 1 | Wie viele Stunden pro Woche stehen zur Verfügung? | Vor Phase 0 | Keine Zeitangaben, nur relative Größen. |
-| 2 | Lizenz für den Code? Das Repository ist öffentlich. | Vor Phase 0 | Empfehlung: MIT für Code. Assets behalten ihre eigene Lizenz. Bis zur Entscheidung keine Lizenzdatei. |
-| 3 | Asset-Budget: kostenpflichtige Packs erlaubt? | Vor Phase 0 | Nur kostenfrei nutzbare Assets mit Lizenz, die Weitergabe im Web erlaubt. |
 | 4 | Sprache der Oberfläche und Dialoge? | Vor Phase 1 | Deutsch. Texte liegen in `texts.json`, Englisch ist später möglich. |
 | 5 | Schusswaffen ja oder nein? | Vor Phase 2 | Nein. |
 | 6 | Passanten: bleibt es bei „fallen um und stehen auf“? | Vor Phase 3 | Ja. |
 | 7 | Fahrer aus fahrenden Autos ziehen? | Vor Phase 3 | Nein. Nur geparkte Autos und Autos an roter Ampel. |
 | 8 | Story ja oder nein? | Vor Phase 4 | Sandbox mit Missionen, Story als Option in Phase 6. |
 | 9 | Link breit teilen (z. B. in Foren)? | Vor Phase 6 | Nur an Tester. Vor breiter Veröffentlichung Lizenzen, Impressum und Datenschutz prüfen. |
+
+### 11.3 Lizenzen: Folgen der Entscheidungen
+
+**Code unter GPL-3.0:**
+
+- Wer das Spiel weitergibt oder verändert weitergibt, muss den Quellcode ebenfalls unter GPL-3.0 bereitstellen. Für ein öffentliches Repository ist das ohnehin erfüllt.
+- Die geplanten Bibliotheken sind mit GPL-3.0 vereinbar: Three.js (MIT), Rapier (Apache-2.0), Vite, Vitest, Playwright und `lil-gui` (MIT bzw. Apache-2.0). Neue Abhängigkeiten werden vor der Aufnahme auf Vereinbarkeit geprüft.
+- Quelldateien brauchen keinen eigenen Lizenzkopf. Es gilt die Lizenz in `LICENSE`.
+
+**Assets nur kostenfrei:**
+
+| Asset-Lizenz | Verwendung |
+|---|---|
+| CC0 (gemeinfrei) | Bevorzugt. Keine Pflichten. |
+| CC-BY | Erlaubt. Namensnennung in `LICENSES.md` und im Abspann. |
+| CC-BY-SA | Erlaubt. Namensnennung, Änderungen am Asset unter derselben Lizenz. |
+| CC-BY-NC (nicht kommerziell) | Vermeiden. Schließt eine spätere kommerzielle Nutzung aus. |
+| „Kostenlos, aber keine Weitergabe“ oder unklare Lizenz | Nicht verwenden. |
+| Eigene Modelle und Platzhalter | Immer erlaubt. Lizenz wie der Code oder CC0, Festlegung in `LICENSES.md`. |
+
+Assets sind keine Programmteile. Sie behalten ihre eigene Lizenz und werden in `LICENSES.md` getrennt vom Code aufgeführt.
+
+**Folge für den Umfang:** Ohne kostenpflichtige Packs gibt es weniger Auswahl bei Fahrzeugen und Figuren. Der Low-Poly-Stil hilft: Einfache Fahrzeuge und Gebäude lassen sich mit vertretbarem Aufwand selbst in Blender bauen oder aus Grundformen im Code erzeugen. Die Stil-Probe in Phase 0 prüft, ob die verfügbaren freien Assets zusammenpassen.
 
 ---
 
@@ -445,18 +475,34 @@ Alle Tests laufen bei jedem Push in GitHub Actions. Rendering wird nicht automat
 
 ### 12.2 Zeitplan
 
-Die Spezifikation nennt Richtwerte (Prototyp 1–3 Wochen, MVP 6–12 Wochen, GTA-Light 4–8 Monate). Diese Werte gelten für eine unbekannte Stundenzahl und sind nicht belegt.
+**Grundlage:** 10 Stunden pro Woche, eine Person, KI-gestützte Entwicklung, nur kostenfreie Assets.
 
-- Die Richtwerte sind **keine** Zusage.
-- Nach Phase 0 wird die tatsächliche Geschwindigkeit gemessen und der Plan kalibriert.
-- Puffer: 50 %.
+Die Stunden unten sind **meine erste Schätzung**, nicht gemessen. Sie werden nach Phase 0 mit der tatsächlichen Geschwindigkeit kalibriert. Der Puffer beträgt 50 %.
 
-| Phase | Relative Größe | Hauptrisiko |
-|---|---|---|
-| 0 Fundament | Klein bis mittel | Falsches Fahrzeugmodell |
-| 1 Spielbare Grundlage | Mittel | Fahrgefühl, Kamera |
-| 2 Kernschleife (Vertical Slice) | Mittel | Fahndung macht keinen Spaß |
-| 3 Lebende Straßen | Mittel bis groß | Verkehr und Performance |
-| 4 MVP | Groß | Anzahl der Systeme |
-| 5 Lebendige Stadt | Mittel bis groß | Performance, Inhalt |
-| 6 Spieltiefe und Release | Groß | Inhalt und Politur |
+| Phase | Stunden (Schätzung) | Wochen bei 10 h | Wochen mit Puffer | Hauptrisiko |
+|---|---|---|---|---|
+| 0 Fundament | 40–60 | 4–6 | 6–9 | Falsches Fahrzeugmodell |
+| 1 Spielbare Grundlage | 50–80 | 5–8 | 8–12 | Fahrgefühl, Kamera, eigene Platzhalter-Modelle |
+| 2 Kernschleife (Vertical Slice) | 60–100 | 6–10 | 9–15 | Fahndung macht keinen Spaß |
+| 3 Lebende Straßen | 60–100 | 6–10 | 9–15 | Verkehr und Performance |
+| 4 MVP | 80–130 | 8–13 | 12–20 | Anzahl der Systeme |
+| 5 Lebendige Stadt | 80–130 | 8–13 | 12–20 | Performance, Inhalt |
+| 6 Spieltiefe und Release | 100–160 | 10–16 | 15–24 | Inhalt und Politur |
+| **Summe** | **470–760** | **47–76** | **70–114** | |
+
+**Meilensteine** (Wochen mit Puffer, gezählt ab Beginn von Phase 0):
+
+| Meilenstein | Nach Phase | Stunden | Wochen mit Puffer | Bei Start Anfang Januar 2027 etwa |
+|---|---|---|---|---|
+| Vertical Slice | 2 | 150–240 | 22–36 | Juni bis September 2027 |
+| MVP | 4 | 290–470 | 44–70 | November 2027 bis Mai 2028 |
+| Vollständiges Spiel | 6 | 470–760 | 70–114 | Mai 2028 bis März 2029 |
+
+**Abgleich mit der Spezifikation:** Die Spezifikation nennt für das MVP 6–12 Wochen. Als Vollzeitwochen mit 40 Stunden gelesen sind das 240–480 Stunden. Das passt zu meiner Schätzung von 290–470 Stunden bis zum MVP. Bei 10 Stunden pro Woche werden aus diesen Wochen aber Monate.
+
+**Folgen für die Planung:**
+
+- **Das MVP ist ein vollwertiges Ziel.** Phase 5 und 6 sind eine Option, keine Pflicht. Nach dem MVP wird neu entschieden.
+- **Der Entscheidungspunkt nach Phase 2 ist wichtiger geworden.** Er liegt nach etwa einem halben Jahr. Macht die Kernschleife dann keinen Spaß, wird das Konzept geändert, bevor weitere Monate investiert werden.
+- **Arbeitsblöcke statt Häppchen:** Lieber zwei bis drei Blöcke von 3–5 Stunden pro Woche als viele einzelne Stunden. Jeder Block endet mit einem spielbaren `main` und grünem CI.
+- **Fortschritt sichtbar machen:** Am Ende jedes Monats die gebuchten Stunden je Phase mit der Schätzung vergleichen. Liegt eine Phase mehr als 50 % über der Schätzung, wird der Umfang gekürzt, nicht die Qualität.

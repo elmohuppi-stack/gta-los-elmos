@@ -38,11 +38,12 @@ Die Änderungen gegenüber Revision 1 stehen in `05-plan-review.md`.
 - [ ] Startbildschirm „Klicken zum Starten“ (Audio-Freigabe, Pointer Lock).
 - [ ] Eingabe über physische Tasten (`KeyboardEvent.code`) mit Belegungsdatei.
 - [ ] Rapier einbinden, Testfläche mit Wänden und Rampe.
-- [ ] **Fahrzeug-Spike:** Variante A (Rapier-Raycast) und B (eigenes Arcade-Modell), je höchstens zwei Arbeitstage, Vergleich nach den Kriterien in `03-plan.md`, Abschnitt 7.2.
+- [ ] **Fahrzeug-Spike:** Variante A (Rapier-Raycast) und B (eigenes Arcade-Modell), je höchstens 12 Stunden, Vergleich nach den Kriterien in `03-plan.md`, Abschnitt 7.2.
 - [ ] Physik-Tests in Node: Beschleunigung 0–100 km/h, Bremsweg, kein Durchdringen einer Wand.
 - [ ] Debug-Overlay, Debug-Befehle (Teleport, Fahrzeug erzeugen), Tuning-Panel.
 - [ ] Asset-Pipeline-Probe: ein Modell durch `gltf-transform` (Meshopt, KTX2), Größe messen.
-- [ ] Lizenz-Audit: Quellen in `LICENSES.md` (Quelle, Lizenz, Weitergabe im Web erlaubt ja oder nein).
+- [ ] `LICENSES.md` anlegen (Quelle, Lizenz, Weitergabe im Web erlaubt ja oder nein). Nur kostenfreie Assets, erlaubte Lizenzen nach `03-plan.md`, Abschnitt 11.3.
+- [ ] Lizenzfeld in `package.json` setzen (`"license": "GPL-3.0-only"`), passend zur Datei `LICENSE`.
 - [ ] Stil-Probe: ein Straßenabschnitt mit Platzhaltern zeigt, ob die Beleuchtung passt.
 
 ### Exit-Kriterium
@@ -50,8 +51,8 @@ Die Änderungen gegenüber Revision 1 stehen in `05-plan-review.md`.
 - Das Fahrzeugmodell ist entschieden und mit Begründung in `03-plan.md`, Abschnitt 7.2, festgehalten.
 - Das Testauto hält 60 FPS auf dem Referenzgerät und besteht die Physik-Tests.
 - Die Version auf GitHub Pages startet in Chrome und Firefox. Der Smoke-Test läuft im CI.
-- `LICENSES.md` existiert. Die offenen Entscheidungen 1–3 aus `03-plan.md`, Abschnitt 11, sind beantwortet.
-- Die Schätzung für die Phasen 1–4 ist nach den Messungen neu bewertet.
+- `LICENSES.md` existiert und listet jede verwendete Asset-Quelle mit erlaubter Lizenz.
+- Die gebuchten Stunden von Phase 0 sind mit der Schätzung (40–60 h) verglichen, und die Zeitschätzung in `03-plan.md`, Abschnitt 12.2, ist neu kalibriert.
 
 ---
 
@@ -226,6 +227,7 @@ Bewusst **nicht** in dieser Phase: Verkehr, Passanten, Missions-Framework, Shop,
 - **Playtest-Notizen:** Einmal pro Woche 15 Minuten spielen, Notizen mit Datum.
 - **Lizenz-Log:** Jede neue Asset-Quelle sofort in `LICENSES.md`.
 - **Messung:** Ist-Werte für Budgets am Ende jeder Phase in `03-plan.md`, Abschnitt 10.1.
+- **Stunden buchen:** Gearbeitete Stunden je Phase notieren und am Monatsende mit der Schätzung vergleichen (`03-plan.md`, Abschnitt 12.2).
 - **Architektur-Check:** Vor jedem Phasenabschluss prüfen, ob die Regeln aus `CLAUDE.md` eingehalten sind.
 - **Dokumente:** Plan und Phasen aktualisieren, wenn sich Entscheidungen ändern.
 

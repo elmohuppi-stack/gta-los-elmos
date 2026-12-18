@@ -30,7 +30,7 @@ Dazu kamen überladene Phasen, fehlende Browser-Themen (Ladezeit, Pointer Lock, 
 | R3 | **Diebstahl gab immer einen Stern.** In einer Sandbox mit häufigem Fahrzeugwechsel wäre man dauerhaft gesucht. | Diebstahl zählt nur, wenn er **bemerkt** wird: Polizei sieht es, oder eine Alarmanlage geht los (Startwert 30 % bei geparkten Autos). |
 | R4 | **Phasen überladen.** Phase 2 hatte 14 Arbeitspakete, Phase 3 hatte 10 Systeme. Beide wären keine überschaubaren Abschnitte gewesen. | Neuer Schnitt in 7 Phasen (0–6). Jede Phase hat höchstens ein großes neues System. |
 | R5 | **Kein Lade- und Downloadbudget.** Für ein Browserspiel entscheidet die Ladezeit, ob jemand überhaupt spielt. | Budget in `03-plan.md`, Abschnitt 10.1: höchstens 15 MB beim ersten Laden, spielbar nach höchstens 10 s. Asset-Pipeline mit Kompression (Meshopt, KTX2). |
-| R6 | **Öffentliches Repository ohne Lizenz.** Ohne Lizenz darf niemand den Code nutzen, auch nicht für Beiträge. | Neue offene Entscheidung Nr. 2 in `03-plan.md`, Abschnitt 11, mit Empfehlung (MIT für Code, Assets mit eigener Lizenz). Nicht eigenmächtig gesetzt. |
+| R6 | **Öffentliches Repository ohne Lizenz.** Ohne Lizenz darf niemand den Code nutzen, auch nicht für Beiträge. | Entschieden: **GPL-3.0** für den Code (`LICENSE`), Assets behalten ihre eigene Lizenz. Folgen in `03-plan.md`, Abschnitt 11.3. |
 
 ### 2.2 Wichtig
 
@@ -78,4 +78,4 @@ Dazu kamen überladene Phasen, fehlende Browser-Themen (Ladezeit, Pointer Lock, 
 
 - **Technik-Stack:** Three.js, Rapier, TypeScript und Vite bleiben. Nur das Fahrzeugmodell wird in Phase 0 geprüft.
 - **Umfang der Stadt:** 4 × 4 Blöcke und vier Viertel bleiben.
-- **Keine Zeitangaben:** Ohne Stundenbudget bleibt es bei relativen Größen und der Kalibrierung nach Phase 0.
+- **Zeitangaben nur als Schätzung:** Mit den 10 Stunden pro Woche gibt es jetzt Stunden und Wochen je Phase (`03-plan.md`, Abschnitt 12.2). Sie sind nicht gemessen und werden nach Phase 0 kalibriert.

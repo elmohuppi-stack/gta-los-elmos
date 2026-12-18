@@ -110,14 +110,25 @@ Die Befehle existieren noch nicht. Sie werden beim Anlegen des Projekts in Phase
 
 - Jede verwendete Quelle (3D-Modelle, Texturen, Musik, Geräusche, Schriften) wird in `LICENSES.md` erfasst.
 - Assets mit Lizenz, die eine Weitergabe im Web-Spiel nicht erlaubt, werden nicht verwendet.
-- **Der Code hat noch keine Lizenz.** Das Repository ist öffentlich, aber ohne Lizenz darf niemand den Code nutzen. Die Entscheidung steht in [docs/03-plan.md](docs/03-plan.md), Abschnitt 11.
+- **Code:** GPL-3.0, siehe [LICENSE](LICENSE).
+- **Assets:** nur kostenfreie, mit eigener Lizenz. Erlaubte Lizenzen und Folgen stehen in [docs/03-plan.md](docs/03-plan.md), Abschnitt 11.3.
+
+---
+
+## Zeitplan
+
+Grundlage: 10 Stunden pro Woche, eine Person. Erste Schätzung (nicht gemessen, wird nach Phase 0 kalibriert):
+
+| Meilenstein | Stunden | Wochen mit 50 % Puffer |
+|---|---|---|
+| Vertical Slice (Phase 2) | 150–240 | 22–36 |
+| MVP (Phase 4) | 290–470 | 44–70 |
+| Vollständiges Spiel (Phase 6) | 470–760 | 70–114 |
+
+Details in [docs/03-plan.md](docs/03-plan.md), Abschnitt 12.2.
 
 ---
 
 ## Offene Entscheidungen
 
-Die vollständige Liste steht in [docs/03-plan.md](docs/03-plan.md), Abschnitt 11. Vor Phase 0 nötig:
-
-- Stunden pro Woche für die Zeitplanung.
-- Lizenz für den Code (Empfehlung: MIT).
-- Asset-Budget: nur kostenfreie oder auch kostenpflichtige Packs.
+Entschieden sind Stundenbudget, Code-Lizenz und Asset-Budget. Offen sind unter anderem Story, Schusswaffen und Sprache. Die Liste steht in [docs/03-plan.md](docs/03-plan.md), Abschnitt 11.

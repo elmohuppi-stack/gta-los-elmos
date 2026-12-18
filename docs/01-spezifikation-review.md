@@ -34,7 +34,7 @@ Der Text hat aber Lücken, interne Widersprüche, Zahlen, die nicht zusammenpass
 |---|---|---|
 | K1 | **Der Quelltext enthält etwa 40 Link-Fragmente ohne Bezug zum Konzept.** Dazu gehören Bildverweise, Shop- und APK-Seiten, Steam-, Roblox-, Hitman-, Polygon-Gangster- und Pikabu-Links sowie Nachrichtenseiten. | Nicht als Referenz übernehmen. Stil-Referenzen müssen einzeln geprüft und mit Quelle dokumentiert werden. Die Links sind kein Teil der Spezifikation. |
 | K2 | **Der Name „GTA“ ist eine Marke von Rockstar Games.** | Arbeitstitel **„Small City“** verwenden. Keine GTA-Namen, Logos, Städte (Vice City, Liberty City), Figuren, Musik oder Texte übernehmen. Der Begriff „GTA-like“ bleibt nur internes Vergleichsbild. *(Entscheidung: umgesetzt in allen Dokumenten.)* |
-| K3 | **Die Lizenzen der Assets sind ungeklärt.** Genannt werden Superhive/Blender Market, Unreal-Marketplace-Packs, Cartoon-City-Packs und Steam-/GamePix-Assets. Viele Lizenzen erlauben keine Weitergabe im Web-Spiel. | Lizenz-Audit in Phase 0. Jede Asset-Quelle wird mit Lizenztyp in `LICENSES.md` erfasst. Im Zweifel eigene Platzhalter oder klar freie (z. B. CC0) Assets. |
+| K3 | **Die Lizenzen der Assets sind ungeklärt.** Genannt werden Superhive/Blender Market, Unreal-Marketplace-Packs, Cartoon-City-Packs und Steam-/GamePix-Assets. Viele Lizenzen erlauben keine Weitergabe im Web-Spiel. | Lizenz-Audit in Phase 0. Jede Asset-Quelle wird mit Lizenztyp in `LICENSES.md` erfasst. Im Zweifel eigene Platzhalter oder klar freie (z. B. CC0) Assets. *(Entschieden: nur kostenfreie Assets, siehe `03-plan.md`, Abschnitt 11.3.)* |
 | K4 | **Zahlen widersprechen sich.** „4 × 4 Straßenblöcke“ und „4–5 Kreuzungen“ passen nicht zusammen: Ein 4 × 4-Blockraster hat 5 × 5 = 25 Kreuzungspunkte. | *(Entscheidung)* Das Raster 4 × 4 ist verbindlich. Kreuzungen werden daraus abgeleitet. Die Zahl „4–5“ wird als Anzahl der Ampelkreuzungen neu definiert oder gestrichen. |
 | K5 | **Fahrzeugphysik widerspricht sich.** Abschnitt 2 sagt „vereinfachte Physik reicht“, Abschnitt 4 sagt „Physik-Engine einsetzen“. | *(Entscheidung)* Rapier mit einem Raycast-Fahrzeugmodell. Das Fahrverhalten wird über Parameter (Masse, Griff, Federung, Höchstgeschwindigkeit) abgestimmt, nicht über eigene Physik. |
 | K6 | **Chunk-System wird als „erforderlich“ bezeichnet**, obwohl die Stadt nur 4 × 4 Blöcke groß ist. | *(Entscheidung)* Kein Chunk-System im Erstumfang. Es wird erst in Phase 4 geprüft, falls die Performance es verlangt. |
@@ -82,8 +82,11 @@ Diese Punkte sind in `02-vision.md` und `03-plan.md` ergänzt.
 
 ## 5. Offene Fragen an dich
 
-1. Wie viele Stunden pro Woche stehen zur Verfügung? Das entscheidet über die Zeitplanung.
-2. Soll das Spiel eine Story haben (Phase 5), oder reicht Sandbox mit Missionen?
-3. Sind Schusswaffen im Spiel erlaubt, oder nur Fahrzeug-Kriminalität?
-4. Welche Sprache für Oberfläche und Dialoge: Deutsch, Englisch oder beides?
-5. Ist das Spiel nur lokal und privat, oder soll es öffentlich gehostet werden? Das betrifft Lizenz und Datenschutz.
+Stand 2026-12-18. Die Fragen 1 und 6 sind beantwortet, der Rest steht in `03-plan.md`, Abschnitt 11.2.
+
+1. ~~Wie viele Stunden pro Woche stehen zur Verfügung?~~ **Entschieden: 10 Stunden pro Woche.**
+2. Soll das Spiel eine Story haben (Phase 6), oder reicht Sandbox mit Missionen? *(offen)*
+3. Sind Schusswaffen im Spiel erlaubt, oder nur Fahrzeug-Kriminalität? *(offen, Standard: nein)*
+4. Welche Sprache für Oberfläche und Dialoge: Deutsch, Englisch oder beides? *(offen, Standard: Deutsch)*
+5. Ist das Spiel nur lokal und privat, oder soll es öffentlich gehostet werden? *(Repository ist öffentlich, das Spiel selbst wird nur an Tester gegeben, bis Entscheidung 9 fällt.)*
+6. ~~Asset-Budget und Code-Lizenz?~~ **Entschieden: nur kostenfreie Assets, Code unter GPL-3.0.**
