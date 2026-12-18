@@ -1,8 +1,8 @@
 # Small City (Arbeitstitel)
 
-Ein kleines 3D-Open-World-Spiel für den Browser. Du bist ein Kleinkrimineller in einer kompakten, lebendigen Stadt: Du fährst herum, nimmst Aufträge an, verdienst Geld, kaufst Autos und wirst von der Polizei gejagt.
+Ein kleines 3D-Open-World-Spiel für den Browser. Du bist neu in einer kompakten, lebendigen Stadt: Du fährst herum, nimmst Aufträge an, verdienst Geld, kaufst Autos und wirst von der Polizei gejagt. Die Polizei muss dich suchen, und du kannst dich verstecken.
 
-> **Status: Konzeptphase.** Es gibt bisher Dokumente, aber noch keinen Code. Die Entwicklung beginnt mit Phase 0.
+> **Status: Konzeptphase (Revision 2).** Es gibt bisher Dokumente, aber noch keinen Code. Die Entwicklung beginnt mit Phase 0.
 
 Das Spiel gehört zum Genre der Open-World-Spiele mit Fahrzeugen und Fahndung. Es ist nicht mit Rockstar Games oder der GTA-Reihe verbunden. Namen, Figuren, Städte und Marken daraus werden nicht übernommen.
 
@@ -12,24 +12,39 @@ Das Spiel gehört zum Genre der Open-World-Spiele mit Fahrzeugen und Fahndung. E
 
 | Dokument | Inhalt |
 |---|---|
-| [docs/01-spezifikation-review.md](docs/01-spezifikation-review.md) | Prüfung der ursprünglichen Spezifikation: Lücken, Widersprüche, offene Fragen |
-| [docs/02-vision.md](docs/02-vision.md) | Was das Spiel sein soll: Erlebnis, Säulen, Stil, Nicht-Ziele |
-| [docs/03-plan.md](docs/03-plan.md) | Umfang, Technik, Architektur, Fahndungssystem, Wirtschaft, Qualität, Risiken |
-| [docs/04-implementierungsphasen.md](docs/04-implementierungsphasen.md) | Phasen 0 bis 5 mit Arbeitspaketen und Exit-Kriterien |
+| [docs/02-vision.md](docs/02-vision.md) | Was das Spiel sein soll: Erlebnis, Spielschleifen, Säulen, Ton, Nicht-Ziele |
+| [docs/03-plan.md](docs/03-plan.md) | Umfang, Technik, Architektur, Fahndung, Fahrzeuge, Wirtschaft, Qualität, Risiken |
+| [docs/04-implementierungsphasen.md](docs/04-implementierungsphasen.md) | Phasen 0 bis 6 mit Arbeitspaketen und Exit-Kriterien |
+| [docs/01-spezifikation-review.md](docs/01-spezifikation-review.md) | Prüfung der ursprünglichen Spezifikation |
+| [docs/05-plan-review.md](docs/05-plan-review.md) | Kritische Prüfung der ersten Planfassung und Änderungen in Revision 2 |
 
-Die Dokumente bauen aufeinander auf. Lies zuerst die Vision, dann den Plan.
+Lies zuerst die Vision, dann den Plan, dann die Phasen. Die beiden Reviews erklären, warum der Plan so aussieht.
 
 ---
 
 ## Kurzbeschreibung
 
-- **Stadt:** 4 × 4 Straßenblöcke, vier Viertel (Downtown, Wohnviertel, Industriegebiet, Vorstadt).
+- **Stadt:** 4 × 4 Straßenblöcke, vier Viertel (Downtown, Wohnviertel, Industriegebiet, Vorstadt), Verstecke in jedem Viertel.
 - **Fahren:** 6 Fahrzeugtypen mit unterschiedlichem Fahrverhalten, Garage, Werkstatt, Schaden.
-- **Fahndung:** 0–5 Sterne, Polizei mit einfachen Zuständen, Sichtverlust und Verstecken.
+- **Fahndung:** Sterne, Polizei mit Sichtprüfung, Suche, Verstecken und Festnahme. Kein Tod, keine Schusswaffen im Erstumfang.
 - **Aufträge:** Fahrzeugdiebstahl, Lieferungen, Personentransport, Zeitrennen, Flucht.
 - **Fortschritt:** Geld, bessere Autos, neue Viertel, später eine kleine Story.
 
 Nicht geplant: Multiplayer, mobile Geräte, realistische Grafik, große offene Welt.
+
+---
+
+## Phasen
+
+| Phase | Ergebnis |
+|---|---|
+| 0 Fundament | Fahrzeugmodell entschieden, Werkzeuge, CI und Deployment |
+| 1 Spielbare Grundlage | Zu Fuß und mit drei Autos durch die Stadt |
+| 2 Kernschleife | Ein Auftrag mit Fahndung, Flucht oder Festnahme und Geld |
+| 3 Lebende Straßen | Verkehr, Passanten, Schaden, Audio |
+| 4 MVP | Fünf Missionstypen, Wirtschaft, Garage, Speichern |
+| 5 Lebendige Stadt | Tag und Nacht, Zufallsereignisse, Fahndung bis 5 Sterne |
+| 6 Spieltiefe und Release | Story, Besitz, Balancing, Politur |
 
 ---
 
@@ -41,7 +56,8 @@ Nicht geplant: Multiplayer, mobile Geräte, realistische Grafik, große offene W
 | Build | Vite |
 | 3D | Three.js |
 | Physik | Rapier |
-| Tests | Vitest |
+| Tests | Vitest, Playwright |
+| CI und Hosting | GitHub Actions, GitHub Pages |
 | Oberfläche | HTML, CSS |
 | Speichern | localStorage |
 
@@ -53,13 +69,13 @@ Details und Begründungen stehen in [docs/03-plan.md](docs/03-plan.md), Abschnit
 
 - Aktuelles Chrome, Edge und Firefox (Safari nach Möglichkeit).
 - Desktop mit Tastatur und Maus. Gamepad optional.
-- Ziel: 60 FPS auf dem Referenzgerät.
+- Ziel: spielbar nach höchstens 10 Sekunden, 60 FPS auf dem Referenzgerät.
 
 ---
 
 ## Steuerung
 
-Noch nicht festgelegt. Die Belegung wird in Phase 0 als Datei angelegt und in Phase 5 einstellbar gemacht.
+Noch nicht festgelegt. Die Belegung wird in Phase 0 als Datei angelegt und in Phase 6 im Spiel änderbar.
 
 ---
 
@@ -68,10 +84,11 @@ Noch nicht festgelegt. Die Belegung wird in Phase 0 als Datei angelegt und in Ph
 ```
 gta-los-elmos/
   README.md
+  CLAUDE.md            Regeln für KI-gestützte Entwicklung (ab Phase 0)
   LICENSES.md          Lizenzen aller Assets (ab Phase 0)
-  docs/                Vision, Plan, Phasen, Review
+  docs/                Vision, Plan, Phasen, Reviews
   src/                 Quellcode (ab Phase 0)
-  data/                Stadt, Fahrzeuge, Missionen, Balancing (ab Phase 1)
+  data/                Stadt-Raster, Fahrzeuge, Missionen, Balancing, Texte (ab Phase 1)
 ```
 
 ---
@@ -93,16 +110,14 @@ Die Befehle existieren noch nicht. Sie werden beim Anlegen des Projekts in Phase
 
 - Jede verwendete Quelle (3D-Modelle, Texturen, Musik, Geräusche, Schriften) wird in `LICENSES.md` erfasst.
 - Assets mit Lizenz, die eine Weitergabe im Web-Spiel nicht erlaubt, werden nicht verwendet.
-- Der Code ist noch nicht lizenziert. Die Lizenz wird vor einer Veröffentlichung festgelegt.
+- **Der Code hat noch keine Lizenz.** Das Repository ist öffentlich, aber ohne Lizenz darf niemand den Code nutzen. Die Entscheidung steht in [docs/03-plan.md](docs/03-plan.md), Abschnitt 11.
 
 ---
 
 ## Offene Entscheidungen
 
-Die vollständige Liste steht in [docs/03-plan.md](docs/03-plan.md), Abschnitt 11. Die wichtigsten:
+Die vollständige Liste steht in [docs/03-plan.md](docs/03-plan.md), Abschnitt 11. Vor Phase 0 nötig:
 
 - Stunden pro Woche für die Zeitplanung.
-- Story oder reine Sandbox mit Missionen.
-- Schusswaffen ja oder nein.
-- Sprache der Oberfläche und Dialoge.
-- Öffentliches Hosting oder nur lokal.
+- Lizenz für den Code (Empfehlung: MIT).
+- Asset-Budget: nur kostenfreie oder auch kostenpflichtige Packs.

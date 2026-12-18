@@ -1,47 +1,60 @@
 # Projektplan: Small City
 
-Stand: 2026-12-18 · Basis: `01-spezifikation-review.md`, `02-vision.md`
+Stand: 2026-12-18 · Revision 2 · Basis: `01-spezifikation-review.md`, `02-vision.md`, `05-plan-review.md`
 
-Alle Zahlen in diesem Dokument sind **Startwerte**. Sie werden in Phase 0 und in den Playtests geprüft und angepasst.
+Alle Zahlen in diesem Dokument sind **Startwerte**. Sie werden in Phase 0 und in den Playtests geprüft und angepasst. Spielwerte liegen später in `data/balance.json`, nicht im Code.
 
 ---
 
 ## 1. Ziele und Umfang
 
-### Im Umfang (Erstumfang bis Phase 3)
+### Erstumfang (bis Phase 4, MVP)
 
-- Kompakte Stadt: 4 × 4 Blöcke, vier Viertel.
-- Zu Fuß und im Auto spielbar, Ein- und Aussteigen.
-- 6 Fahrzeugtypen mit unterschiedlichen Eigenschaften, 10–15 Fahrzeuge in Phase 5.
-- Fahndungssystem mit 0–5 Sternen, Polizei mit Zustandsautomat, Sichtverlust.
-- Einfacher Verkehr auf festen Routen, bis 20 Fußgänger.
+- Kompakte Stadt: 4 × 4 Blöcke, vier Viertel, Verstecke in jedem Viertel.
+- Zu Fuß und im Auto spielbar, Ein- und Aussteigen ohne Animation.
+- 6 Fahrzeugtypen mit unterschiedlichen Eigenschaften.
+- Fahndungssystem mit 0–3 Sternen, Polizei mit Zustandsautomat, Sichtverlust, Verstecken, Festnahme.
+- Verkehr auf festen Routen, bis 20 Passanten.
 - 5 Missionstypen, Geld, Garage, Werkstatt, Schadenssystem.
-- Speichern im Browser, Hauptmenü, Pause.
+- Speichern an Speicherpunkten, Hauptmenü, Pause.
 
-### Später (Phase 4 und 5)
+### Später (Phase 5 und 6)
 
-- Tag- und Nachtwechsel, Zufallsereignisse, 2–3 Innenräume.
+- Fahndung bis 5 Sterne, Tag- und Nachtwechsel, Zufallsereignisse, 2–3 Innenräume.
 - Geschäfte als Einkommen, Wohnungs- und Geschäftsbesitz.
-- Story mit 10–15 Missionen, 2–3 Figuren.
+- Story mit 10–15 Missionen, 2–3 Figuren, 10–15 Fahrzeuge.
 - Gamepad-Unterstützung (optional).
 
 ### Nicht im Umfang
 
-Siehe `02-vision.md`, Abschnitt 7.
+Siehe `02-vision.md`, Abschnitt 10.
 
 ---
 
 ## 2. Zielplattform
 
+### 2.1 Festlegungen
+
 | Punkt | Festlegung |
 |---|---|
-| Browser | Aktuelles Chrome und Edge (Pflicht), aktuelles Firefox (Pflicht), Safari (nach Möglichkeit). |
+| Browser | Aktuelles Chrome, Edge und Firefox (Pflicht), Safari (nach Möglichkeit). |
 | Grafik-API | WebGL 2. |
-| Eingabe | Tastatur und Maus. Gamepad optional in Phase 4. |
+| Eingabe | Tastatur und Maus. Gamepad optional in Phase 5. |
 | Gerät | Desktop. Kein Mobile-Support. |
 | Referenzgerät | Der eigene Laptop, plus ein schwächeres Gerät zum Gegenprüfen. |
 | Auflösung | Referenz 1920 × 1080, Fenster skaliert. |
-| Sprache | Offen, siehe Abschnitt 11. |
+| Hosting | GitHub Pages, automatisch aus `main` ab Phase 0. |
+| Sprache | Offen, siehe Abschnitt 11. Texte liegen von Anfang an in einer Textdatei. |
+
+### 2.2 Browser-Eigenheiten
+
+| Thema | Problem | Lösung |
+|---|---|---|
+| Maus | Die Kamera braucht freie Mausbewegung. | Pointer Lock nach Klick ins Spiel. `Esc` gibt die Maus frei und pausiert. |
+| Audio | Browser erlauben Ton erst nach einer Nutzeraktion. | Startbildschirm mit „Klicken zum Starten“. Audio wird erst dann gestartet. |
+| Tab-Wechsel | Ein Hintergrund-Tab erzeugt beim Zurückkehren einen großen Zeitsprung. Die Physik würde springen. | Bei `visibilitychange` pausieren. Zeitschritt pro Bild auf höchstens 100 ms begrenzen. |
+| Tastatur | Tastenbelegungen unterscheiden sich zwischen Layouts (QWERTZ, QWERTY). | Physische Tasten (`KeyboardEvent.code`) statt Zeichen verwenden. |
+| Speicher | `localStorage` kann gelöscht werden oder voll sein. | Fehler abfangen, Hinweis anzeigen, Export als Datei in Phase 6. |
 
 ---
 
@@ -49,18 +62,20 @@ Siehe `02-vision.md`, Abschnitt 7.
 
 | Bereich | Entscheidung | Begründung |
 |---|---|---|
-| Sprache | **TypeScript** | Die Spezifikation nennt Vanilla JS. TypeScript fängt Fehler bei Datenformaten und Zustandsautomaten früh ab. Mehraufwand gering. |
-| Build | **Vite** | Schneller Dev-Server, einfache Ausgabe als statische Dateien. |
+| Sprache | **TypeScript** | Fängt Fehler bei Datenformaten und Zustandsautomaten früh ab. Mehraufwand gering. |
+| Build | **Vite** | Schneller Dev-Server, Ausgabe als statische Dateien. |
 | 3D | **Three.js** (aktuelle stabile Version) | Wie in der Spezifikation vorgesehen. Große Community, gute Dokumentation. |
-| Physik | **Rapier** (JS-Paket `@dimforge/rapier3d-compat`) | WebAssembly, läuft im Browser ohne Sonderbehandlung. Raycast-Fahrzeug. |
+| Physik | **Rapier** (JS-Paket `@dimforge/rapier3d-compat`) | WebAssembly, läuft im Browser und in Node. Das Fahrzeugmodell wird in Phase 0 geprüft (Abschnitt 7.2). |
 | Modelle | GLB, bearbeitet in Blender | Standardformat für Three.js. |
+| Asset-Pipeline | `gltf-transform` (Meshopt, KTX2) | Kleinere Downloads, schnellere Ladezeit. |
 | Animation | Three.js `AnimationMixer` | Vorhanden, keine eigene Engine nötig. |
 | Audio | Web Audio API (dünne eigene Schicht) | Keine zusätzliche Bibliothek nötig. |
-| UI | HTML und CSS, kleine TypeScript-Komponenten | Kein Framework. HUD ist überschaubar. |
-| Tests | **Vitest** | Schnell, gut mit Vite. Für Logik, nicht für Rendering. |
-| Speichern | `localStorage` mit JSON und Versionsfeld | Ausreichend für die Datenmenge. IndexedDB nur, falls nötig. |
-| Hosting | Statisch, Entscheidung in Phase 5 | Offen, siehe Abschnitt 11. |
-| Versionsverwaltung | Git (empfohlen) | Das Verzeichnis ist aktuell kein Repository. |
+| UI | HTML und CSS, kleine TypeScript-Komponenten | Kein Framework. Das HUD ist überschaubar. |
+| Tuning | `lil-gui` (nur im Entwicklungsmodus) | Fahrzeug- und Fahndungswerte live ändern. |
+| Tests | **Vitest** (Logik und Physik in Node), **Playwright** (Smoke-Test im Browser) | Logik und Fahrverhalten ohne Browser testbar, Start des Spiels im Browser geprüft. |
+| CI und Deployment | GitHub Actions | Tests bei jedem Push, Deployment auf GitHub Pages. |
+| Speichern | `localStorage` mit JSON und Versionsfeld | Ausreichend für die kleine Datenmenge an Speicherpunkten. |
+| KI-Arbeitsregeln | `CLAUDE.md` im Repository | Architekturregeln, Befehle und Definition of Done für KI-gestützte Entwicklung. |
 
 ---
 
@@ -70,33 +85,46 @@ Siehe `02-vision.md`, Abschnitt 7.
 
 ```
 src/
-  engine/       Game-Loop (fester Physik-Takt), Renderer, Input, Ereignisbus
-  world/        Stadt-Daten laden, Stadt bauen, Kollisionsgeometrie, Viertel
-  player/       Spielfigur, Third-Person-Kamera, Laufen, Ein- und Aussteigen
-  vehicles/     Fahrzeugmodelle, Fahrparameter, Schaden, Garage
-  traffic/      Verkehr auf festen Routen, Ampeln (vereinfacht)
-  pedestrians/  Passanten, einfache Pfade, Fluchtverhalten
-  police/       Fahndungszustand (Sterne), Polizei-Zustandsautomat, Sichtprüfung
+  engine/       Game-Loop (fester Physik-Takt), Renderer, Input, Ereignisbus, Pause
+  world/        Stadt-Raster lesen, Stadt bauen, Kollisionsgeometrie, Viertel, Verstecke
+  player/       Spielfigur, Kamera (zu Fuß, im Auto), Laufen, Ein- und Aussteigen
+  vehicles/     Fahrzeugmodell, Fahrparameter, Schaden, Garage
+  traffic/      Verkehr auf festen Routen, Ampeln
+  pedestrians/  Passanten, einfache Pfade, Ausweichen
+  police/       Fahndungszustand (Sterne), Polizei-Zustandsautomat, Sichtprüfung, Festnahme
   missions/     Missionsdefinitionen, Zustandsautomaten, Belohnungen
   economy/      Geld, Preise, Reparaturen, Einnahmen
   hud/          Minimap, Sterne, Geld, Missionsanzeige, Menüs
   audio/        Motor, Sirenen, Umgebung, Musik
-  save/         Speichern, Laden, Versionsprüfung, Reset
-  debug/        Overlay mit FPS, Draw Calls, aktive NPCs
+  save/         Speicherpunkte, Laden, Versionsprüfung, Reset
+  debug/        Overlay, Debug-Befehle, Tuning-Panel (nur Entwicklungsmodus)
 data/
-  city.json     Stadt-Raster: Blöcke, Straßen, Gebäude, Orte
-  vehicles.json Fahrzeugparameter
+  city.txt      Stadt-Raster (ein Zeichen pro Feld)
+  vehicles.json Fahrzeugparameter und Preise
   missions.json Missionsdefinitionen
-  balance.json  Startwerte für Geld, Fahndung, Preise
+  balance.json  Fahndung, Wirtschaft, Schaden
+  texts.json    Alle Texte der Oberfläche und Dialoge
 ```
 
 ### 4.2 Regeln
 
-- **Daten statt Code:** Stadt, Fahrzeuge, Missionen und Balancing kommen aus `data/`. Änderungen erfordern keine Code-Änderung.
-- **Kommunikation über Ereignisse:** Systeme senden Ereignisse (z. B. `crime:committed`, `police:lost-sight`, `mission:completed`). Sie rufen sich nicht direkt auf.
-- **Logik unabhängig vom Rendering:** Fahndung, Wirtschaft, Schaden und Missionszustände sind reine Funktionen oder Klassen ohne Three.js-Abhängigkeit. So sind sie testbar.
-- **Fester Physik-Takt:** Rapier läuft mit 60 Hz. Rendering ist entkoppelt.
-- **Aktive Simulation begrenzen:** Nur Objekte in der Nähe des Spielers werden voll simuliert. Entfernte Fahrzeuge und Passanten werden vereinfacht oder entfernt.
+- **Daten statt Code:** Stadt, Fahrzeuge, Missionen, Texte und Balancing kommen aus `data/`.
+- **Kommunikation über Ereignisse:** Systeme senden Ereignisse (z. B. `crime:committed`, `police:lost-sight`, `player:arrested`, `mission:completed`). Sie rufen sich nicht direkt auf.
+- **Logik unabhängig vom Rendering:** Fahndung, Wirtschaft, Schaden und Missionszustände kennen Three.js nicht. Sie sind in Node testbar.
+- **Fester Physik-Takt:** Rapier läuft mit 60 Hz. Rendering ist entkoppelt. Der Zeitschritt pro Bild ist begrenzt (Abschnitt 2.2).
+- **Aktive Simulation begrenzen:** Nur Objekte in der Nähe des Spielers werden voll simuliert. Entfernte Fahrzeuge und Passanten werden entfernt und bei Bedarf neu erzeugt.
+- **Diese Regeln stehen in `CLAUDE.md`,** damit sie bei KI-gestützter Entwicklung eingehalten werden.
+
+### 4.3 Entwicklungswerkzeuge
+
+Nur im Entwicklungsmodus, ab Phase 0:
+
+| Werkzeug | Zweck |
+|---|---|
+| Debug-Overlay | Bildrate, Draw Calls, Dreiecke, aktive Objekte, aktueller Polizeizustand |
+| Debug-Befehle | Teleport zu Orten, Sterne setzen, Geld setzen, Fahrzeug erzeugen, Tageszeit setzen (ab Phase 5) |
+| Tuning-Panel | Fahrzeug- und Fahndungswerte live ändern und als JSON exportieren |
+| Sichtlinien-Anzeige | Sichtkegel und Sichtlinien der Polizei einblenden |
 
 ---
 
@@ -104,192 +132,298 @@ data/
 
 ### 5.1 Stadt
 
-- 4 × 4 Straßenblöcke. Daraus ergeben sich 5 × 5 = 25 Kreuzungspunkte. Davon sind 4–5 Ampelkreuzungen (festgelegt in Phase 1).
+- 4 × 4 Straßenblöcke. Daraus ergeben sich 5 × 5 = 25 Kreuzungspunkte. Davon sind 4–5 Ampelkreuzungen (ab Phase 3).
 - Vier Viertel als Zonen im Raster, jeweils mit Gebäudeset und Farbwelt.
 - 20–30 Gebäude, davon 2 Tankstellen, 1 Werkstatt, 1 Garage, 1 Apartment, 1 Polizeistation.
-- Die Stadt ist eine Raster-Datei (`city.json`). Ein Builder erzeugt daraus Straßen, Gebäude und Kollisionsgeometrie.
+- Mindestens ein Versteck pro Viertel (Gasse, Tiefgarage, Unterführung).
 
-### 5.2 Kollisionen
+### 5.2 Stadt als Text-Raster
+
+Die Stadt liegt in `data/city.txt`. Jedes Zeichen ist ein Feld. Der Builder erzeugt daraus Straßen, Gebäude, Orte und Kollisionsgeometrie. So lässt sich die Stadt in jedem Texteditor ändern, und Änderungen sind im Git-Diff lesbar.
+
+Beispiel für Zeichen (endgültige Liste in Phase 1):
+
+| Zeichen | Bedeutung |
+|---|---|
+| `=` | Straße |
+| `#` | Gebäude |
+| `~` | Gasse (Versteck) |
+| `P` | Park |
+| `G` | Garage (Speicherpunkt, Versteck) |
+| `A` | Apartment (Speicherpunkt) |
+| `W` | Werkstatt |
+| `T` | Tankstelle |
+| `S` | Polizeistation |
+
+Ein Karteneditor wie Tiled ist später möglich, aber nicht nötig.
+
+### 5.3 Kollisionen
 
 - Gebäude und Umgebung: vereinfachte Kollisionsformen (Boxen), nicht die sichtbare Geometrie.
 - Fahrzeuge: vereinfachte Karosserie (Quader oder Konvexhülle).
-- Kontinuierliche Kollisionserkennung (CCD) für schnelle Fahrzeuge aktivieren, damit sie nicht durch Wände fallen.
+- Kontinuierliche Kollisionserkennung (CCD) für schnelle Fahrzeuge, damit sie nicht durch Wände fahren.
 
-### 5.3 Verkehr (MVP)
+### 5.4 Verkehr (ab Phase 3)
 
 - Feste Routen (Splines) auf den Fahrspuren, Richtung pro Spur festgelegt.
-- Ampeln als einfacher Zyklus, kein Verkehrsfluss-Modell.
+- Ampeln als einfacher Zyklus.
 - Maximal 15 aktive Verkehrsfahrzeuge im Umkreis des Spielers.
-- Verkehrsfahrzeuge weichen Hindernissen aus, indem sie anhalten oder abbiegen. Kein Ausweichen auf der Gegenspur.
+- Verkehrsfahrzeuge halten an, wenn etwas im Weg ist. Kein Ausweichen auf die Gegenspur.
 
 ---
 
 ## 6. Fahndungssystem
 
-Das Fahndungssystem ist die Kernmechanik. Die Startwerte unten sind Vorschläge.
+Das Fahndungssystem ist die Kernmechanik. Die Werte sind Startwerte.
 
 ### 6.1 Sterne
 
-| Stern-Stufe | Reaktion |
-|---|---|
-| 0 | Keine Polizei. |
-| 1 | Eine Streife fährt aus der Station los. |
-| 2 | Zwei Streifen. |
-| 3 | Zusätzlich eine Straßensperre an der nächsten Kreuzung. |
-| 4 | Verstärkung: stärkere Streifen, schnellere Reaktion. |
-| 5 | Großfahndung: mehrere Sperren, Verstärkung. Helikopter optional nach Phase 4. |
-
-Sterne 4 und 5 gehören nach Phase 4 (siehe Phasenplan). In Phase 2 sind nur 0–3 Sterne vorgesehen.
+| Stern-Stufe | Reaktion | Ab Phase |
+|---|---|---|
+| 0 | Keine Fahndung. Streifen patrouillieren. | 2 |
+| 1 | Eine Streife verfolgt den Spieler. | 2 |
+| 2 | Zwei Streifen. | 2 |
+| 3 | Zusätzlich eine Straßensperre an der nächsten Kreuzung in Fahrtrichtung, mindestens 100 m voraus. | 2 |
+| 4 | Verstärkung: mehr Streifen, schnellere Reaktion. | 5 |
+| 5 | Großfahndung: mehrere Sperren, Verstärkung. Helikopter optional. | 5 |
 
 ### 6.2 Auslöser
 
-| Ereignis | Stern-Zuwachs |
-|---|---|
-| Fahrzeugdiebstahl | +1 |
-| Crash mit einem Polizeifahrzeug | +1 |
-| Gezielt gerammt | +1 |
-| Zu schnell in Sichtweite einer Streife (mindestens 2 s) | +1 |
+Eine Straftat zählt nur, wenn sie **bemerkt** wird.
 
-Ein Auslöser erhöht den Stern-Level höchstens einmal pro Ereignis. Mehrfach hintereinander derselbe Auslöser wird nach einem Cooldown von 10 s erneut gezählt.
+| Straftat | Bemerkt, wenn | Folge |
+|---|---|---|
+| Fahrzeugdiebstahl (geparktes Auto) | Eine Streife hat Sicht, oder die Alarmanlage geht los (30 % Chance) | +1 Stern |
+| Kollision mit einem Polizeifahrzeug über 20 km/h | Immer | +1 Stern |
+| Raserei über 90 km/h | Eine Streife hat mindestens 2 s Sicht | Auf 1 Stern, falls 0 |
+| Passant angefahren | Eine Streife hat Sicht | +1 Stern |
+
+Dieselbe Straftat zählt erst nach 10 s erneut. Der Stern-Level steigt nie über das Maximum der aktuellen Phase.
 
 ### 6.3 Sichtprüfung
 
-- Ein Polizist sieht den Spieler, wenn: Abstand ≤ 80 m (Streife) bzw. ≤ 120 m (Verstärkung), **und** eine Sichtlinie besteht (Raycast ohne Hindernis), **und** der Spieler im Sichtkegel von 120° vor dem Polizisten ist.
-- Die Polizei fährt zur letzten bekannten Position und schätzt die Bewegung des Spielers für 0,5 s voraus.
+Eine Streife sieht den Spieler, wenn alle drei Bedingungen erfüllt sind:
 
-### 6.4 Sichtverlust und Abklingen
+- Abstand ≤ 80 m (bei Verstärkung ≤ 120 m),
+- Sichtlinie ohne Hindernis (Raycast),
+- Spieler im Sichtkegel von 120° vor dem Fahrzeug.
 
-- Verliert die Polizei den Spieler, geht sie in den **Suchmodus**: 20 s an der letzten bekannten Position suchen.
-- Während der Spieler nicht gesehen wird, sinkt der Stern-Level um 1 alle 15 s.
-- Bei 0 Sternen endet die Fahndung. Polizeifahrzeuge kehren zur Station zurück.
-- **Versteck:** Fährt der Spieler mit ausgeschaltetem Motor für 10 s in die Garage oder in eine Gasse außerhalb jeder Sichtlinie, sinkt der Stern-Level schneller (1 Stern alle 5 s).
+Die Sichtprüfung läuft höchstens 10-mal pro Sekunde pro Streife, nicht in jedem Bild.
+
+### 6.4 Verfolgung, Suche und Abklingen
+
+| Zustand | Verhalten |
+|---|---|
+| **Patrouille** | Fahren auf festen Routen. Keine Fahndung. |
+| **Verfolgung** | Sichtkontakt. Fahren auf die Position des Spielers, 0,5 s vorausberechnet. |
+| **Suche** | Kein Sichtkontakt. Fahren zur letzten bekannten Position, dann in angrenzende Straßen. |
+| **Rückkehr** | 0 Sterne. Zurück zur Patrouille. |
+
+- Das Abklingen beginnt 5 s nach Sichtverlust: 1 Stern weniger alle 15 s.
+- Sieht eine Streife den Spieler wieder, wird der Abklingtimer zurückgesetzt. Die Sterne steigen dadurch nicht.
+- **Versteck:** Steht der Spieler in einem Versteck (Gasse, Garage, Tiefgarage) mit ausgeschaltetem Motor oder zu Fuß, und keine Streife hat Sicht, klingt die Fahndung schneller ab: 1 Stern alle 5 s.
+- Bei 0 Sternen endet die Fahndung.
 
 ### 6.5 Fairness
 
-- Streifen spawnen mindestens 150 m entfernt und außerhalb des Sichtkegels.
-- Höchstgeschwindigkeit der Polizei: 105 % der Spieler-Höchstgeschwindigkeit in Stufe 1–2, bis 110 % in Stufe 4–5. Das Spiel soll faire Fluchten erlauben.
-- Keine Polizei spawnt direkt vor dem Spieler.
+- Streifen spawnen mindestens 150 m entfernt und außerhalb der Sicht des Spielers.
+- Keine Streife spawnt in Fahrtrichtung direkt vor dem Spieler.
+- Höchstgeschwindigkeit der Polizei: 105 % der Spieler-Höchstgeschwindigkeit bei 1–2 Sternen, bis 110 % bei 4–5 Sternen.
+- Das HUD zeigt, ob gerade eine Streife Sicht hat (Symbol und Ton). Der Spieler soll verstehen, warum er gefunden wird.
+
+### 6.6 Festnahme
+
+| Situation | Festnahme, wenn |
+|---|---|
+| Im Fahrzeug | Fahrzeug langsamer als 5 km/h, und eine Streife ist höchstens 6 m entfernt, für 3 s. |
+| Zu Fuß | Eine Streife mit Sicht ist höchstens 8 m entfernt, für 3 s. |
+
+Der Fortschritt bis zur Festnahme ist im HUD als Balken sichtbar. Wer wieder losfährt oder wegläuft, setzt ihn zurück.
+
+**Folgen einer Festnahme:**
+
+- Kurze Einblendung „Festgenommen“, dann Neustart vor der Polizeistation.
+- 10 % des Bargelds werden abgezogen, mindestens 100 $.
+- Ein gestohlenes Fahrzeug ist weg. Ein eigenes Fahrzeug steht danach in der Garage.
+- Ein laufender Auftrag ist fehlgeschlagen.
+- Sterne werden auf 0 gesetzt.
 
 ---
 
-## 7. Fahrzeuge und Schaden
+## 7. Fahrzeuge
 
 ### 7.1 Fahrzeugtypen (Startwerte)
 
-| Typ | Höchstgeschw. (km/h) | Griff (1–5) | Eigenschaft | Verwendung |
-|---|---|---|---|---|
-| Kleinwagen | 140 | 4 | Wendig, langsam | Startauto |
-| Limousine | 170 | 3 | Durchschnitt | Allrounder |
-| Sportwagen | 220 | 2 | Schnell, schwer zu kontrollieren | Rennen, Flucht |
-| SUV | 165 | 3 | Robust, etwas träge | Verstärkte Fahrzeugkollisionen |
-| Transporter | 130 | 3 | Groß, langsam | Lieferungen, Geldtransport |
-| Polizeiauto | 200 | 3 | Schnell, stabil | Nur NPC |
+| Typ | Höchstgeschw. (km/h) | Griff (1–5) | Eigenschaft | Preis | Ab Phase |
+|---|---|---|---|---|---|
+| Kleinwagen | 140 | 4 | Wendig, langsam | Startauto | 1 |
+| Limousine | 170 | 3 | Durchschnitt | 6.000 $ | 1 |
+| Sportwagen | 220 | 2 | Schnell, schwer zu kontrollieren | 25.000 $ | 1 |
+| SUV | 165 | 3 | Robust, etwas träge | 9.000 $ | 3 |
+| Transporter | 130 | 3 | Groß, langsam | 5.000 $ | 3 |
+| Polizeiauto | 200 | 3 | Schnell, stabil | nicht käuflich | 2 |
 
-Die Werte sind Startpunkte für Phase 0. Die Unterschiede müssen beim Fahren spürbar sein. Zusätzlich: Masse, Beschleunigung, Federung und Bremsen als Parameter in `vehicles.json`.
+Weitere Parameter in `vehicles.json`: Masse, Beschleunigung, Bremse, Federung, Lenkwinkel, Haltbarkeit.
 
-### 7.2 Schaden
+### 7.2 Fahrzeugmodell (Spike in Phase 0)
+
+Das Fahrgefühl ist die wichtigste Säule. Deshalb werden in Phase 0 zwei Varianten verglichen:
+
+- **A:** Rapier-Raycast-Fahrzeug (Räder als Strahlen, Federung durch die Physik).
+- **B:** Eigenes Arcade-Modell. Rapier wird nur für Kollisionen genutzt, Fahrverhalten ist eigener Code.
+
+**Timebox:** höchstens zwei Arbeitstage pro Variante.
+
+**Kriterien:**
+
+| Kriterium | Ziel |
+|---|---|
+| Kurvenfahrt bei 100 km/h | Kontrollierbar, ohne Überschlag |
+| Handbremse | Kontrolliertes Rutschen möglich |
+| Aufprall auf Wand bei 200 km/h | Kein Durchdringen, kein Wegschleudern in die Luft |
+| Parameter | Die drei Fahrzeuge aus Phase 1 fühlen sich nur durch Parameter unterschiedlich an |
+| Testbarkeit | Beschleunigung und Bremsweg in Node messbar |
+
+Die Entscheidung wird mit Begründung in diesem Abschnitt festgehalten.
+
+### 7.3 Schaden und Missgeschicke
 
 - Jedes Fahrzeug hat einen Zustand von 0–100 %.
 - Crashes verringern den Zustand abhängig von der Aufprallgeschwindigkeit.
-- Bei 70–100 %: normal. Bei 40–70 %: Lenkung und Griff nehmen um bis zu 15 % ab. Bei 0–40 %: zusätzlich Höchstgeschwindigkeit um bis zu 25 % reduziert, Rauch-Effekt.
-- Reparatur in der Werkstatt gegen Geld (Richtwert: 10–50 % des Kaufpreises, je nach Schaden).
+- 70–100 %: normal. 40–70 %: Lenkung und Griff bis zu 15 % schlechter. 1–40 %: zusätzlich Höchstgeschwindigkeit bis zu 25 % geringer, Rauch.
+- **0 %: Fahrzeug bleibt liegen.** Es fährt nicht mehr, explodiert aber nicht. Der Spieler muss aussteigen. Ein eigenes Fahrzeug wird gegen eine Gebühr (Startwert 200 $) in die Werkstatt geschleppt.
+- **Spieler zu Fuß angefahren:** Er fällt um und hat für 2 s keine Steuerung. Keine Lebensenergie.
+- Reparatur in der Werkstatt: 10–50 % des Kaufpreises, je nach Schaden.
 
-### 7.3 Garage
+### 7.4 Ein- und Aussteigen
+
+- Im Erstumfang **ohne Animation**: kurze Überblendung, Figur erscheint am Fahrzeug.
+- Fahrzeuge: geparkte Autos (Phase 1) und Fahrzeuge an einer roten Ampel (ab Phase 3, Fahrer läuft davon).
+- Ein Fahrzeug während der Fahrt anzuhalten und den Fahrer herauszuziehen, ist offen (Abschnitt 11).
+
+### 7.5 Garage
 
 - Der Spieler besitzt mehrere Fahrzeuge, die in der Garage stehen.
-- Fahrzeugwechsel an der Garage, das Fahrzeug erscheint dort.
-- Fahrzeuge bleiben nach Schaden in ihrem Zustand. Ein beschädigtes Auto kann nicht verschwinden.
+- Fahrzeugwechsel an der Garage. Das Fahrzeug erscheint dort.
+- Fahrzeuge behalten ihren Schadenszustand.
 
 ---
 
 ## 8. Wirtschaft
 
-Alle Beträge sind Richtwerte in einer fiktiven Währung (`$`). Sie werden in `balance.json` geführt.
+Alle Beträge sind Richtwerte in einer fiktiven Währung (`$`).
 
 | Punkt | Startwert |
 |---|---|
 | Startguthaben | 2.000 $ |
-| Startfahrzeug | Kleinwagen (gebraucht, leicht beschädigt) |
-| Missionseinnahmen | 300–2.000 $ je nach Auftrag |
-| Autopreise | 3.000–25.000 $ |
+| Startfahrzeug | Kleinwagen (gebraucht, Zustand 80 %) |
+| Missionseinnahmen | 300–2.000 $, im Mittel etwa 700 $ |
+| Dauer einer Mission | 3–8 Minuten, im Mittel etwa 5 Minuten |
+| Autopreise | 5.000–25.000 $ (Abschnitt 7.1) |
 | Reparaturkosten | 10–50 % des Kaufpreises |
-| Geschäfte (Phase 4) | Passives Einkommen, alle 60 s ein kleiner Betrag |
-| Wohnungen und Geschäfte kaufen (Phase 5) | Preise erst nach Phase 4 festlegen |
+| Abschleppen | 200 $ |
+| Festnahme | 10 % des Bargelds, mindestens 100 $ |
+| Geschäfte (Phase 5) | Passives Einkommen, alle 60 s ein kleiner Betrag |
 
-Ziel: Der Spieler sollte nach etwa 20–30 Minuten Spielzeit ein besseres Auto kaufen können.
+**Gegenrechnung:** Bei etwa 700 $ in etwa 5 Minuten verdient der Spieler etwa 140 $ pro Minute. Für die Limousine (6.000 $) fehlen ab Start 4.000 $. Das sind knapp 30 Minuten. Das passt zum Ziel „besseres Auto nach 20–30 Minuten“. Der Sportwagen (25.000 $) braucht etwa 2,5 Stunden. Reparaturen und Festnahmen verlängern beides. Die Werte werden nach den ersten Playtests in Phase 4 angepasst.
 
 ---
 
 ## 9. Missionen
 
-### 9.1 Framework
+### 9.1 Framework (ab Phase 4)
 
 - Eine Mission ist ein Zustandsautomat mit Zuständen wie `bereit`, `aktiv`, `erfolgreich`, `fehlgeschlagen`.
 - Trigger sind Zonen, Zeit, Ereignisse oder Fahrzeugstatus.
-- Jede Mission hat Belohnung, Fehlschlag-Bedingungen und optional Zeitlimit.
-- Missionen werden in `missions.json` beschrieben und vom Framework ausgeführt.
+- Jede Mission hat Belohnung, Fehlschlag-Bedingungen (immer auch: Festnahme) und optional ein Zeitlimit.
+- Missionen werden in `missions.json` beschrieben.
+
+In Phase 2 gibt es genau einen Auftrag (Fahrzeugdiebstahl), fest verdrahtet. Das Framework entsteht in Phase 4 aus diesem Beispiel.
 
 ### 9.2 Missionstypen (MVP)
 
-1. **Fahrzeugdiebstahl:** Ein bestimmtes Auto zu einem Ziel bringen. Die Polizei reagiert.
+1. **Fahrzeugdiebstahl:** Ein bestimmtes Auto zu einem Ziel bringen.
 2. **Paketlieferung:** Lieferung innerhalb eines Zeitlimits, mit Checkpoints.
-3. **Personentransport:** Fahrgast aufnehmen, zum Ziel bringen. Bonus für Tempo.
+3. **Personentransport:** Fahrgast aufnehmen, zum Ziel bringen. Bonus für Tempo, Abzug für Schaden.
 4. **Zeitrennen:** Checkpoints in festgelegter Reihenfolge, Bestzeit.
-5. **Flucht:** Polizei abschütteln, Zeitlimit.
-
-Alle Missionen werden in Phase 3 umgesetzt. Die Story in Phase 5 nutzt diese Typen.
+5. **Flucht:** Mit 2 Sternen starten und die Polizei abschütteln.
 
 ---
 
-## 10. Qualität: Performance, Tests, Playtests
+## 10. Qualität
 
-### 10.1 Performance-Budget (Startwerte)
+### 10.1 Budgets (Startwerte)
 
 | Größe | Ziel |
 |---|---|
-| Bildrate | 60 FPS auf dem Referenzgerät, mindestens 45 FPS auf dem schwächeren Gerät. |
-| Draw Calls | ≤ 300 im Blickfeld. Instancing und Zusammenfassen für Gebäude und Straßen. |
-| Dreiecke im Blickfeld | ≤ 400.000. |
-| Aktive Fußgänger | ≤ 20. |
-| Aktiver Verkehr | ≤ 15. |
-| Aktive Polizei | ≤ 6 (bei Sternen 4–5 bis 10). |
-| Speicher | Keine dauerhafte Zunahme über 10 Minuten Spielzeit. |
+| Download beim ersten Start | ≤ 15 MB (komprimiert) |
+| Zeit bis spielbar | ≤ 10 s bei 50 Mbit/s |
+| Bildrate | 60 FPS auf dem Referenzgerät, mindestens 45 FPS auf dem schwächeren Gerät |
+| Draw Calls | ≤ 300 im Blickfeld |
+| Dreiecke im Blickfeld | ≤ 400.000 |
+| Aktive Passanten | ≤ 20 |
+| Aktiver Verkehr | ≤ 15 |
+| Aktive Polizei | ≤ 6 (bei 4–5 Sternen bis 10) |
+| Speicher | Keine dauerhafte Zunahme über 10 Minuten Spielzeit |
 
-Die Werte werden in Phase 0 gemessen und ggf. angepasst. Das Debug-Overlay zeigt Bildrate, Draw Calls, Dreiecke und aktive Objekte.
+Die Ist-Werte werden am Ende jeder Phase neben die Zielwerte geschrieben.
 
-### 10.2 Automatisierte Tests
+### 10.2 Asset-Pipeline
 
-- Vitest für Fahndungslogik, Schaden, Wirtschaft und Missionszustände.
-- Kein Test für Rendering. Stattdessen Sichtprüfung im Spiel.
+- Modelle als GLB, komprimiert mit Meshopt über `gltf-transform`.
+- Texturen als KTX2, wenige gemeinsame Texturatlanten statt vieler Einzeltexturen.
+- Gebäude und Straßenteile mit Instancing.
+- Jede Quelle wird sofort in `LICENSES.md` eingetragen.
 
-### 10.3 Playtests
+### 10.3 Automatisierte Tests
+
+| Art | Werkzeug | Beispiele |
+|---|---|---|
+| Logik | Vitest | Fahndung (Auslöser, Abklingen, Festnahme), Wirtschaft, Schaden, Missionszustände |
+| Physik ohne Browser | Vitest mit Rapier in Node | Beschleunigung 0–100 km/h, Bremsweg, kein Durchdringen einer Wand, Polizei erreicht ein Ziel |
+| Smoke-Test | Playwright | Spiel startet, keine Konsolenfehler, Spielfigur bewegt sich nach Tastendruck |
+
+Alle Tests laufen bei jedem Push in GitHub Actions. Rendering wird nicht automatisiert geprüft.
+
+### 10.4 Playtests
 
 - Checkliste je Phase, abgearbeitet vor jedem Abschluss.
-- Ab Phase 2: einmal pro Woche 15 Minuten selbst spielen und Notizen schreiben.
-- Ab Phase 2: Fahndungsrunden mit Zählung, ob Entkommen gelingt. Ziel: 80 % für eine faire Flucht bei 1–2 Sternen.
-- Phase 5: mindestens drei externe Tester.
+- Ab Phase 1: einmal pro Woche 15 Minuten selbst spielen und Notizen schreiben.
+- Ab Phase 2: Fluchtrunden zählen. Ziel: Bei 1–2 Sternen gelingt die Flucht in etwa 80 % der Fälle, bei 3 Sternen in etwa 50 %.
+- Ab Phase 2: externe Tester über den Link auf GitHub Pages. Fragen: Was war unklar? Was war unfair? Wann hast du aufgehört?
+- Phase 6: mindestens drei externe Tester spielen das ganze Spiel.
 
-### 10.4 Speichern
+### 10.5 Speichern
 
-- `localStorage` mit einem JSON-Objekt und einem Versionsfeld.
-- Beim Laden wird die Version geprüft. Ältere Versionen werden migriert, unbekannte abgelehnt.
-- Ein Backup-Schlüssel hält den letzten gültigen Stand, falls der aktuelle beschädigt ist.
-- Reset-Option im Menü.
+- Gespeichert wird nur an **Speicherpunkten** (Apartment, Garage) und nur ohne Fahndung.
+- Gespeichert werden: Geld, Fahrzeuge mit Zustand, Fortschritt der Aufträge, Freischaltungen, Einstellungen.
+- Nicht gespeichert werden: Polizei, Verkehr, Passanten, Position außerhalb der Speicherpunkte.
+- `localStorage` mit JSON und Versionsfeld. Ältere Versionen werden migriert, unbekannte abgelehnt.
+- Ein Backup-Schlüssel hält den letzten gültigen Stand.
+- Reset im Menü, Export und Import als Datei in Phase 6.
+
+### 10.6 Barrierefreiheit
+
+- Sterne und Sichtkontakt werden über Form und Symbol angezeigt, nicht nur über Farbe.
+- Tastenbelegung frei änderbar (Phase 6).
+- Kamerawackeln und Bewegungsunschärfe abschaltbar.
+- Lautstärke getrennt für Musik, Effekte und Sirenen.
 
 ---
 
 ## 11. Offene Entscheidungen
 
-Diese Fragen müssen beantwortet werden, bevor die jeweilige Phase beginnt.
-
 | # | Frage | Bis wann | Standard, falls keine Antwort |
 |---|---|---|---|
-| 1 | Wie viele Stunden pro Woche stehen zur Verfügung? | Vor Phase 0 | Keine Zeitangabe, nur Größenordnungen. |
-| 2 | Story (Phase 5) ja oder nein? | Vor Phase 3 | Sandbox mit Missionen, Story nur als Option. |
-| 3 | Schusswaffen ja oder nein? | Vor Phase 2 | Nein. Straftaten nur über Fahrzeuge. |
-| 4 | Sprache der Oberfläche und Dialoge: Deutsch, Englisch oder beides? | Vor Phase 1 | Oberfläche Deutsch, Dialoge Deutsch. |
-| 5 | Öffentliches Hosting oder nur lokal? | Vor Phase 5 | Lokal. Lizenz- und Datenschutzprüfung vor dem Hosting. |
-| 6 | Asset-Budget: kostenpflichtige Packs erlaubt? | Vor Phase 0 | Nur kostenfrei nutzbare Assets, mit Lizenzprüfung. |
+| 1 | Wie viele Stunden pro Woche stehen zur Verfügung? | Vor Phase 0 | Keine Zeitangaben, nur relative Größen. |
+| 2 | Lizenz für den Code? Das Repository ist öffentlich. | Vor Phase 0 | Empfehlung: MIT für Code. Assets behalten ihre eigene Lizenz. Bis zur Entscheidung keine Lizenzdatei. |
+| 3 | Asset-Budget: kostenpflichtige Packs erlaubt? | Vor Phase 0 | Nur kostenfrei nutzbare Assets mit Lizenz, die Weitergabe im Web erlaubt. |
+| 4 | Sprache der Oberfläche und Dialoge? | Vor Phase 1 | Deutsch. Texte liegen in `texts.json`, Englisch ist später möglich. |
+| 5 | Schusswaffen ja oder nein? | Vor Phase 2 | Nein. |
+| 6 | Passanten: bleibt es bei „fallen um und stehen auf“? | Vor Phase 3 | Ja. |
+| 7 | Fahrer aus fahrenden Autos ziehen? | Vor Phase 3 | Nein. Nur geparkte Autos und Autos an roter Ampel. |
+| 8 | Story ja oder nein? | Vor Phase 4 | Sandbox mit Missionen, Story als Option in Phase 6. |
+| 9 | Link breit teilen (z. B. in Foren)? | Vor Phase 6 | Nur an Tester. Vor breiter Veröffentlichung Lizenzen, Impressum und Datenschutz prüfen. |
 
 ---
 
@@ -299,31 +433,30 @@ Diese Fragen müssen beantwortet werden, bevor die jeweilige Phase beginnt.
 
 | Risiko | Wahrscheinlichkeit | Auswirkung | Gegenmaßnahme |
 |---|---|---|---|
+| Fahrgefühl stimmt nicht | Mittel | Hoch | Spike mit zwei Varianten in Phase 0, Tuning-Panel, Kriterien in Abschnitt 7.2. |
+| Polizei wirkt unfair oder nervig | Hoch | Hoch | Fairness-Regeln (6.5), Sichtanzeige im HUD, Fluchtquoten messen, externe Tester ab Phase 2. |
+| Kernschleife macht keinen Spaß | Mittel | Hoch | Phase 2 prüft genau das, bevor Verkehr, Missionen und Inhalte gebaut werden. Danach bewusste Entscheidung: weiter, ändern oder stoppen. |
 | Scope-Ausweitung | Hoch | Hoch | Nicht-Ziele in `02-vision.md`. Neue Funktionen nur nach Phasenplan. |
-| Asset-Lizenzen erlauben kein Web-Spiel | Mittel | Hoch | Lizenz-Audit in Phase 0, `LICENSES.md` führen, eigene Platzhalter. |
-| Fahrzeugphysik instabil (Durchdringen, Überschlagen) | Hoch | Mittel | CCD, vereinfachte Kollisionsformen, Rücksetzen per Taste. |
-| Polizei wirkt unfair oder nervig | Hoch | Hoch | Fairness-Regeln in Abschnitt 6.5, Playtests, Startwerte in `balance.json`. |
-| Performance im Browser reicht nicht | Mittel | Mittel | Budget in Abschnitt 10.1, Instancing, Begrenzung aktiver NPCs. |
-| Zu wenig Zeit | Hoch | Hoch | Kalibrierung nach Phase 0. Phasen sind Abbruchpunkte, jede ist spielbar. |
-| Spiel fühlt sich leer an (nur Fahren) | Mittel | Hoch | Missionen und Fahndung früh (Phase 2–3). |
+| Architektur verwässert bei KI-gestützter Entwicklung | Mittel | Mittel | `CLAUDE.md` mit Regeln, kleine Commits, Tests als Leitplanke, Review vor jedem Phasenabschluss. |
+| Asset-Lizenzen erlauben kein Web-Spiel | Mittel | Hoch | Lizenz-Audit in Phase 0, `LICENSES.md`, eigene Platzhalter. |
+| Fahrzeugphysik instabil | Hoch | Mittel | CCD, vereinfachte Kollisionsformen, Physik-Tests in Node, Rücksetzen per Taste. |
+| Ladezeit oder Performance reicht nicht | Mittel | Mittel | Budgets (10.1), Asset-Pipeline (10.2), Messung in jeder Phase. |
+| Zu wenig Zeit | Hoch | Hoch | Kalibrierung nach Phase 0. Jede Phase endet spielbar und ist ein möglicher Endpunkt. |
 
 ### 12.2 Zeitplan
 
 Die Spezifikation nennt Richtwerte (Prototyp 1–3 Wochen, MVP 6–12 Wochen, GTA-Light 4–8 Monate). Diese Werte gelten für eine unbekannte Stundenzahl und sind nicht belegt.
 
-Ich schlage vor:
-
-- Richtwerte **nicht** als Zusage verwenden.
-- Nach Phase 0 die tatsächliche Geschwindigkeit messen und den Plan neu kalibrieren.
-- Puffer von 50 % einplanen.
-
-Relative Größe der Phasen (ohne Zeitangabe):
+- Die Richtwerte sind **keine** Zusage.
+- Nach Phase 0 wird die tatsächliche Geschwindigkeit gemessen und der Plan kalibriert.
+- Puffer: 50 %.
 
 | Phase | Relative Größe | Hauptrisiko |
 |---|---|---|
-| 0 Fundament | Klein | Technik-Entscheidungen falsch |
-| 1 Grundlage | Mittel | Fahrzeug-Feel |
-| 2 Fahndung (Vertical Slice) | Groß | KI-Balance |
-| 3 MVP | Groß | Anzahl der Systeme |
-| 4 Lebendige Stadt | Mittel bis groß | Performance |
-| 5 Spieltiefe und Release | Groß | Inhalt und Politur |
+| 0 Fundament | Klein bis mittel | Falsches Fahrzeugmodell |
+| 1 Spielbare Grundlage | Mittel | Fahrgefühl, Kamera |
+| 2 Kernschleife (Vertical Slice) | Mittel | Fahndung macht keinen Spaß |
+| 3 Lebende Straßen | Mittel bis groß | Verkehr und Performance |
+| 4 MVP | Groß | Anzahl der Systeme |
+| 5 Lebendige Stadt | Mittel bis groß | Performance, Inhalt |
+| 6 Spieltiefe und Release | Groß | Inhalt und Politur |

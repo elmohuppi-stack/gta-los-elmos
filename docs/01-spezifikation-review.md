@@ -3,6 +3,8 @@
 Stand: 2026-12-18
 Geprüft: der eingefügte Konzepttext (Spielidee, Mechaniken, Technik, Phasen, Aufwandsschätzung).
 
+> **Hinweis zu Revision 2:** Die Phasennummern in diesem Dokument beziehen sich auf die erste Fassung des Plans (Phasen 0–5). Seit Revision 2 gibt es die Phasen 0–6. Die Zuordnung steht in `05-plan-review.md`, Abschnitt 3. Einige Entscheidungen unten wurden in Revision 2 präzisiert, zum Beispiel die Fahndungsregeln und das Fahrzeugmodell.
+
 ---
 
 ## 1. Kurzfazit
