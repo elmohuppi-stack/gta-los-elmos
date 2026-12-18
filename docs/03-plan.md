@@ -141,11 +141,12 @@ Nur im Entwicklungsmodus, ab Phase 0:
 
 Die Stadt liegt in `data/city.txt`. Jedes Zeichen ist ein Feld. Der Builder erzeugt daraus Straßen, Gebäude, Orte und Kollisionsgeometrie. So lässt sich die Stadt in jedem Texteditor ändern, und Änderungen sind im Git-Diff lesbar.
 
-Beispiel für Zeichen (endgültige Liste in Phase 1):
+Zeichenliste (Stand Phase 1, im Code in `src/world/city-grid.ts` als `CELL_KINDS`):
 
 | Zeichen | Bedeutung |
 |---|---|
-| `=` | Straße |
+| `=` | Straße (ein Feld breit) |
+| `.` | Gehweg |
 | `#` | Gebäude |
 | `~` | Gasse (Versteck) |
 | `P` | Park |
@@ -154,6 +155,8 @@ Beispiel für Zeichen (endgültige Liste in Phase 1):
 | `W` | Werkstatt |
 | `T` | Tankstelle |
 | `S` | Polizeistation |
+
+Maße: Block 5 × 5 Felder, Straßen 1 Feld breit, also 25 × 25 Felder für 4 × 4 Blöcke. Ein Ort (Tankstelle, Polizei, Apartment, Werkstatt, Garage) ist ein 3 × 3 Feld großer Bereich aus gleichen Zeichen. Viertel sind die Blockquadranten: Downtown (NW), Wohnviertel (NO), Industrie (SW), Vorstadt (SO). Jeder Block hat Gehweg am Rand und Gebäude im Inneren. Eine Gasse teilt den Block in der Mitte.
 
 Ein Karteneditor wie Tiled ist später möglich, aber nicht nötig.
 

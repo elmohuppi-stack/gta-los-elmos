@@ -65,7 +65,7 @@ Die Änderungen gegenüber Revision 1 stehen in `05-plan-review.md`.
 
 ### Arbeitspakete
 
-- [ ] Stadt-Raster `data/city.txt` mit 4 × 4 Blöcken, vier Vierteln und Verstecken. Zeichenliste festlegen.
+- [x] Stadt-Raster `data/city.txt` mit 4 × 4 Blöcken, vier Vierteln und Verstecken. Zeichenliste festgelegt (`03-plan.md`, Abschnitt 5.2). Parser mit Prüfung in `src/world/city-grid.ts`, Tests in `tests/world/`.
 - [ ] Builder: Straßen, Gehwege, Gebäude-Platzhalter und Orte aus dem Raster erzeugen, mit Instancing.
 - [ ] Kollisionsgeometrie für Gebäude und Bordsteine.
 - [ ] Spielfigur mit einem fertigen Animationsset (Idle, Gehen, Rennen, Springen).
