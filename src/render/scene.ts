@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import type { VehicleDriver } from '../vehicles/driver';
 import { CHASSIS } from '../vehicles/params';
 import { TRACK } from '../physics/track';
+import type { CityLayout } from '../world/city-layout';
+import { buildCityGroup } from './city-view';
 
 /**
  * Radpositionen relativ zum Chassis-Mittelpunkt. Nur zur Anzeige.
@@ -24,9 +26,14 @@ export interface View {
 
 /**
  * Baut die Szene für den Spike: Boden, Mauer, Fahrbahnmarkierungen und ein einfaches Auto.
- * Der Code liest nur den Physikzustand und schreibt ihn in die Meshes.
+ * Mit `city` ersetzt die Stadt Mauer und Markierungen. Der Code liest nur den Physikzustand
+ * und schreibt ihn in die Meshes.
  */
-export function createView(container: HTMLElement, variant: string): View {
+export function createView(
+  container: HTMLElement,
+  variant: string,
+  city?: CityLayout,
+): View {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
@@ -59,23 +66,27 @@ export function createView(container: HTMLElement, variant: string): View {
   ground.receiveShadow = true;
   scene.add(ground);
 
-  const wall = new THREE.Mesh(
-    new THREE.BoxGeometry(TRACK.wallHalfX * 2, TRACK.wallHalfY * 2, TRACK.wallHalfZ * 2),
-    new THREE.MeshStandardMaterial({ color: 0xc0504d }),
-  );
-  wall.position.set(0, TRACK.wallHalfY, TRACK.wallCenterZ);
-  wall.castShadow = true;
-  wall.receiveShadow = true;
-  scene.add(wall);
+  if (city) {
+    scene.add(buildCityGroup(city));
+  } else {
+    const wall = new THREE.Mesh(
+      new THREE.BoxGeometry(TRACK.wallHalfX * 2, TRACK.wallHalfY * 2, TRACK.wallHalfZ * 2),
+      new THREE.MeshStandardMaterial({ color: 0xc0504d }),
+    );
+    wall.position.set(0, TRACK.wallHalfY, TRACK.wallCenterZ);
+    wall.castShadow = true;
+    wall.receiveShadow = true;
+    scene.add(wall);
 
-  // Fahrbahnmarkierungen alle 10 m als Geschwindigkeitsreferenz.
-  const markGeo = new THREE.BoxGeometry(0.25, 0.02, 3);
-  const markMat = new THREE.MeshStandardMaterial({ color: 0xf2f2f2 });
-  for (let z = -190; z <= 190; z += 10) {
-    const m = new THREE.Mesh(markGeo, markMat);
-    m.position.set(0, 0.01, z);
-    m.receiveShadow = true;
-    scene.add(m);
+    // Fahrbahnmarkierungen alle 10 m als Geschwindigkeitsreferenz.
+    const markGeo = new THREE.BoxGeometry(0.25, 0.02, 3);
+    const markMat = new THREE.MeshStandardMaterial({ color: 0xf2f2f2 });
+    for (let z = -190; z <= 190; z += 10) {
+      const m = new THREE.Mesh(markGeo, markMat);
+      m.position.set(0, 0.01, z);
+      m.receiveShadow = true;
+      scene.add(m);
+    }
   }
 
   // Auto: Chassis und vier Räder, nur Anzeige.

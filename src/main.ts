@@ -8,18 +8,27 @@ import { createSpikeVehicle, type SpikeVariant } from './vehicles/create';
 import { SPIKE_ARCADE, SPIKE_RAYCAST } from './vehicles/params';
 import type { Spawn } from './vehicles/driver';
 import { createView } from './render/scene';
+import { parseCityGrid } from './world/city-grid';
+import { buildCityLayout } from './world/city-layout';
+import CITY_TEXT from '../data/city.txt?raw';
 
 const SPAWN: Spawn = { x: 0, y: 1.2, z: -80, yaw: 0 };
+/** Startpunkt in der Stadt: auf der Straße ganz links (Spalte x = 0), Blick nach +z. */
+const CITY_SPAWN: Spawn = { x: -120, y: 1.2, z: -100, yaw: 0 };
 
 async function main(): Promise<void> {
   const url = new URL(window.location.href);
   const variant: SpikeVariant = url.searchParams.get('variant') === 'arcade' ? 'arcade' : 'raycast';
+  // ?city=1 zeigt die Stadt aus data/city.txt statt der Testfläche.
+  const cityMode = url.searchParams.get('city') === '1';
+  const spawn = cityMode ? CITY_SPAWN : SPAWN;
 
   const world = await createPhysicsWorld();
   addTrackColliders(world);
-  const vehicle = createSpikeVehicle(variant, world, SPAWN);
+  const vehicle = createSpikeVehicle(variant, world, spawn);
 
-  const view = createView(document.body, variant);
+  const city = cityMode ? buildCityLayout(parseCityGrid(CITY_TEXT)) : undefined;
+  const view = createView(document.body, variant, city);
   view.resize();
   window.addEventListener('resize', () => view.resize());
 
@@ -35,7 +44,7 @@ async function main(): Promise<void> {
   const loop = new FixedStepLoop(
     PHYSICS_DT,
     (dt) => {
-      if (input.consumeReset()) vehicle.reset(SPAWN);
+      if (input.consumeReset()) vehicle.reset(spawn);
       vehicle.step(input.snapshot(), dt);
       world.step();
       steps++;
@@ -84,7 +93,7 @@ async function main(): Promise<void> {
     (window as unknown as { smallCityDebug: unknown }).smallCityDebug = {
       vehicle,
       world,
-      reset: () => vehicle.reset(SPAWN),
+      reset: () => vehicle.reset(spawn),
       steps: () => steps,
     };
   }
