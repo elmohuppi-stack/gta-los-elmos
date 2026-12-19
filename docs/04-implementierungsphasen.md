@@ -66,17 +66,19 @@ Die Änderungen gegenüber Revision 1 stehen in `05-plan-review.md`.
 ### Arbeitspakete
 
 - [x] Stadt-Raster `data/city.txt` mit 4 × 4 Blöcken, vier Vierteln und Verstecken. Zeichenliste festgelegt (`03-plan.md`, Abschnitt 5.2). Parser mit Prüfung in `src/world/city-grid.ts`, Tests in `tests/world/`.
-- [x] Builder: Straßen, Gehwege, Gebäude-Platzhalter und Orte aus dem Raster erzeugen, mit Instancing. *Logik in `src/world/city-layout.ts` (Rechtecke und Orte, getestet), Darstellung in `src/render/city-view.ts`, zu sehen mit `?city=1`. Platzhalter-Höhen und -Farben, echte Modelle folgen mit den Assets.*
-- [ ] Kollisionsgeometrie für Gebäude und Bordsteine.
-- [ ] Spielfigur mit einem fertigen Animationsset (Idle, Gehen, Rennen, Springen).
-- [ ] Kamera zu Fuß und im Auto, jeweils mit Kollisionsprüfung (die Kamera bleibt nicht in Wänden).
-- [ ] Ein- und Aussteigen ohne Animation (kurze Überblendung).
-- [ ] Drei Fahrzeuge: Kleinwagen, Limousine, Sportwagen, Parameter aus `data/vehicles.json`.
-- [ ] Geparkte Autos in der Stadt verteilen.
-- [ ] Handbremse, Rücksetzen per Taste bei umgekipptem Fahrzeug.
-- [ ] HUD-Grundgerüst: Tacho, Interaktionshinweis.
-- [ ] Texte aus `data/texts.json`.
-- [ ] Debug-Befehle: Teleport zu jedem Ort im Raster.
+- [x] Builder: Straßen, Gehwege, Gebäude-Platzhalter und Orte aus dem Raster erzeugen, mit Instancing. *Logik in `src/world/city-layout.ts`, Darstellung in `src/render/city-view.ts`.*
+- [x] Kollisionsgeometrie für Gebäude und Bordsteine. *`src/physics/city-colliders.ts`, Maße in `src/world/city-dimensions.ts`, getestet in `tests/physics/city-physics.test.ts`.*
+- [ ] Spielfigur mit einem fertigen Animationsset (Idle, Gehen, Rennen, Springen). *Offen: Es gibt nur eine Platzhalterfigur aus Quadern mit Gehen, Rennen, Springen und Stehen per Code (`src/render/player-model.ts`). Das fertige Set braucht eine Asset-Quelle mit freier Lizenz und eine Freigabe zum Herunterladen.*
+- [x] Kamera zu Fuß und im Auto, jeweils mit Kollisionsprüfung (`src/game/camera.ts`, Strahl von der Kamera zum Blickpunkt). *Ungetestet im Spiel, nur per Code geprüft.*
+- [x] Ein- und Aussteigen ohne Animation (E, Hinweis neben dem Auto, Ausstieg nur unter 5 km/h). *`src/game/game.ts`, getestet in `tests/game/game.test.ts`.*
+- [x] Drei Fahrzeuge: Kleinwagen, Limousine, Sportwagen, Parameter aus `data/vehicles.json` mit Prüfung in `src/vehicles/catalog.ts`.
+- [x] Geparkte Autos in der Stadt verteilen (fester Seed, Plätze am Straßenrand in `src/world/city-spawns.ts`).
+- [x] Handbremse (Leertaste) und Aufrichten per R. R richtet das Auto an seiner Stelle wieder gerade auf.
+- [x] HUD-Grundgerüst: Tacho, Fahrzeugname, Interaktionshinweis.
+- [x] Texte aus `data/texts.json` für Startbildschirm, HUD und Hinweise. Der Spike behält seine Phase-0-Texte.
+- [x] Debug-Befehle: Teleport zu jedem Ort im Raster, im Dev-Menü „Entwicklung“ (nur Dev).
+
+*Stand: Alle Arbeitspakete außer dem Animationsset sind umgesetzt. Die Exit-Kriterien prüfen Menschen am Spiel (Testrunde, zwei Fahrer, Download) und sind deshalb offen.*
 
 ### Exit-Kriterium
 

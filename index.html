@@ -13,6 +13,7 @@
       #start p { color: #c8ccd6; }
       #start button { font: inherit; font-size: 18px; padding: 12px 24px; border: 0; border-radius: 6px; background: #f2b134; color: #1b1f2a; cursor: pointer; }
       #hud { position: fixed; left: 12px; bottom: 12px; font-size: 16px; background: rgba(0,0,0,0.45); padding: 8px 12px; border-radius: 6px; pointer-events: none; }
+      #hint { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); font-size: 18px; background: rgba(0,0,0,0.55); padding: 8px 14px; border-radius: 6px; pointer-events: none; white-space: nowrap; }
       #debug { position: fixed; right: 12px; top: 12px; font: 12px/1.5 ui-monospace, Menlo, monospace; background: rgba(0,0,0,0.6); padding: 8px 10px; border-radius: 6px; white-space: pre; pointer-events: none; }
       [hidden] { display: none !important; }
     </style>
@@ -20,13 +21,14 @@
   <body>
     <div id="start">
       <div class="panel">
-        <h1>Small City</h1>
-        <p>Arbeitstitel · Phase 0: Fahrzeug-Spike</p>
-        <p>WASD oder Pfeiltasten: fahren · Leertaste: Handbremse · R: zurücksetzen · T: Variante wechseln (A Raycast / B Arcade) · F3: Debug</p>
+        <h1 id="start-title">Small City</h1>
+        <p id="start-phase">Arbeitstitel · Phase 1: Spielbare Grundlage</p>
+        <p id="start-controls">WASD: gehen oder fahren · Maus: umsehen · Shift: rennen · Leertaste: springen oder Handbremse · E: ein- und aussteigen · R: Fahrzeug aufrichten · F3: Debug</p>
         <button id="start-btn">Klicken zum Starten</button>
       </div>
     </div>
     <div id="hud" hidden></div>
+    <div id="hint" hidden></div>
     <div id="debug" hidden></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

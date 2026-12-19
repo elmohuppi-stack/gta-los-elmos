@@ -1,0 +1,20 @@
+{
+  "start.title": "Small City",
+  "start.phase": "Arbeitstitel · Phase 1: Spielbare Grundlage",
+  "start.controls": "WASD: gehen oder fahren · Maus: umsehen · Shift: rennen · Leertaste: springen oder Handbremse · E: ein- und aussteigen · R: Fahrzeug aufrichten · F3: Debug",
+  "start.button": "Klicken zum Starten",
+  "hud.onFoot": "Zu Fuß",
+  "hud.inCar": "{vehicle}",
+  "hud.speed": "{speed} km/h",
+  "hint.enter": "E: einsteigen",
+  "hint.exit": "E: aussteigen",
+  "hint.exitTooFast": "Zum Aussteigen langsamer fahren",
+  "vehicle.kleinwagen": "Kleinwagen",
+  "vehicle.limousine": "Limousine",
+  "vehicle.sportwagen": "Sportwagen",
+  "place.garage": "Garage",
+  "place.apartment": "Apartment",
+  "place.workshop": "Werkstatt",
+  "place.gas-station": "Tankstelle",
+  "place.police-station": "Polizeistation"
+}

@@ -1,30 +1,28 @@
 import { RAPIER } from '../physics/rapier';
 import type { DriveInput } from '../engine/input';
 import type { Spawn, VehicleDriver } from './driver';
-import { CHASSIS, CHASSIS_DENSITY, type RaycastTuning } from './params';
+import type { VehicleSpec } from './catalog';
 import { clamp, horizontalSpeedKmh, spawnPosition, yawQuaternion } from './math';
 
-/** Radposition relativ zum Chassis-Mittelpunkt. Vorne ist +z. */
-const WHEELS = [
-  { x: -0.75, z: 1.5, front: true },
-  { x: 0.75, z: 1.5, front: true },
-  { x: -0.75, z: -1.5, front: false },
-  { x: 0.75, z: -1.5, front: false },
-] as const;
-
-const SUSPENSION_REST = 0.4;
+/** Radradius in Metern. Die Federung misst vom Chassis aus, nicht vom Rad. */
 const WHEEL_RADIUS = 0.35;
-const CONNECTION_Y = -0.1;
+const SUSPENSION_REST = 0.4;
 
 /**
  * Variante A: Rapiers Raycast-Fahrzeugcontroller.
  * Räder sind Strahlen mit Federung. Hinterachse treibt an, Vorderachse lenkt.
+ * Die Maße kommen aus dem Katalog (`data/vehicles.json`), damit jedes Auto anders fährt.
  */
 export function createRaycastVehicle(
   world: RAPIER.World,
   spawn: Spawn,
-  t: RaycastTuning,
+  spec: VehicleSpec,
 ): VehicleDriver {
+  const { hx, hy, hz } = spec.chassis;
+  // Die Anbindung der Räder liegt 0.3 m über dem Chassis-Boden. So sitzt das Auto mit
+  // jeder Höhe gleich auf dem Boden. Bei hy = 0.4 ergibt das die Werte aus dem Spike.
+  const connectionY = -hy + 0.3;
+
   const body = world.createRigidBody(
     RAPIER.RigidBodyDesc.dynamic()
       .setTranslation(spawn.x, spawn.y, spawn.z)
@@ -32,25 +30,31 @@ export function createRaycastVehicle(
       .setCcdEnabled(true)
       .setAngularDamping(0.5),
   );
-  world.createCollider(
-    RAPIER.ColliderDesc.cuboid(CHASSIS.hx, CHASSIS.hy, CHASSIS.hz).setDensity(CHASSIS_DENSITY),
-    body,
-  );
+  const density = spec.mass / (8 * hx * hy * hz);
+  world.createCollider(RAPIER.ColliderDesc.cuboid(hx, hy, hz).setDensity(density), body);
+
+  // Radposition relativ zum Chassis-Mittelpunkt. Vorne ist +z.
+  const wheels = [
+    { x: -spec.wheelTrack, z: spec.wheelBase, front: true },
+    { x: spec.wheelTrack, z: spec.wheelBase, front: true },
+    { x: -spec.wheelTrack, z: -spec.wheelBase, front: false },
+    { x: spec.wheelTrack, z: -spec.wheelBase, front: false },
+  ] as const;
 
   const ctrl = world.createVehicleController(body);
-  WHEELS.forEach((w, i) => {
+  wheels.forEach((w, i) => {
     ctrl.addWheel(
-      { x: w.x, y: CONNECTION_Y, z: w.z },
+      { x: w.x, y: connectionY, z: w.z },
       { x: 0, y: -1, z: 0 },
       { x: -1, y: 0, z: 0 },
       SUSPENSION_REST,
       WHEEL_RADIUS,
     );
-    ctrl.setWheelSuspensionStiffness(i, t.suspensionStiffness);
-    ctrl.setWheelFrictionSlip(i, t.frictionSlip);
+    ctrl.setWheelSuspensionStiffness(i, spec.suspensionStiffness);
+    ctrl.setWheelFrictionSlip(i, spec.frictionSlip);
   });
 
-  const vmax = t.maxSpeedKmh / 3.6;
+  const vmax = spec.maxSpeedKmh / 3.6;
 
   return {
     variant: 'raycast',
@@ -59,21 +63,20 @@ export function createRaycastVehicle(
       const speed = Math.abs(ctrl.currentVehicleSpeed());
       // Motorkraft nimmt zur Höchstgeschwindigkeit hin ab. Das ist eine Begrenzung, kein Motormodell.
       const drive = clamp(1 - speed / vmax, 0, 1);
-      const engine = clamp(input.throttle, 0, 1) * t.engineForcePerWheel * drive;
-      const service = clamp(input.brake, 0, 1) * t.brakeForcePerWheel;
+      const engine = clamp(input.throttle, 0, 1) * spec.engineForcePerWheel * drive;
+      const service = clamp(input.brake, 0, 1) * spec.brakeForcePerWheel;
 
-      WHEELS.forEach((w, i) => {
+      wheels.forEach((w, i) => {
         ctrl.setWheelEngineForce(i, w.front ? 0 : engine);
-        const handbrake = !w.front && input.handbrake ? t.handbrakeForcePerWheel : 0;
+        const handbrake = !w.front && input.handbrake ? spec.handbrakeForcePerWheel : 0;
         ctrl.setWheelBrake(i, service + handbrake);
-        ctrl.setWheelSteering(i, w.front ? clamp(input.steer, -1, 1) * t.maxSteerRad : 0);
+        ctrl.setWheelSteering(i, w.front ? clamp(input.steer, -1, 1) * spec.maxSteerRad : 0);
       });
 
       ctrl.updateVehicle(dt);
     },
     speedKmh() {
-      const v = body.linvel();
-      return horizontalSpeedKmh(v);
+      return horizontalSpeedKmh(body.linvel());
     },
     reset(s: Spawn) {
       body.setTranslation(spawnPosition(s), true);
