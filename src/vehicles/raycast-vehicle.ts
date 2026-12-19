@@ -7,6 +7,8 @@ import { clamp, horizontalSpeedKmh, spawnPosition, yawQuaternion } from './math'
 /** Radradius in Metern. Die Federung misst vom Chassis aus, nicht vom Rad. */
 const WHEEL_RADIUS = 0.35;
 const SUSPENSION_REST = 0.4;
+/** Rückwärtsgang: Anteil der Vorwärtskraft. */
+const REVERSE_FACTOR = 0.5;
 
 /**
  * Variante A: Rapiers Raycast-Fahrzeugcontroller.
@@ -63,14 +65,19 @@ export function createRaycastVehicle(
       const speed = Math.abs(ctrl.currentVehicleSpeed());
       // Motorkraft nimmt zur Höchstgeschwindigkeit hin ab. Das ist eine Begrenzung, kein Motormodell.
       const drive = clamp(1 - speed / vmax, 0, 1);
-      const engine = clamp(input.throttle, 0, 1) * spec.engineForcePerWheel * drive;
-      const service = clamp(input.brake, 0, 1) * spec.brakeForcePerWheel;
+      // Bremse im Stand ist Rückwärtsfahren: Wer steht und S hält, fährt langsam zurück.
+      const forwardKmh = ctrl.currentVehicleSpeed() * 3.6;
+      const reversing = input.throttle <= 0 && input.brake > 0 && forwardKmh < 2;
+      const engine = reversing
+        ? -clamp(input.brake, 0, 1) * spec.engineForcePerWheel * REVERSE_FACTOR
+        : clamp(input.throttle, 0, 1) * spec.engineForcePerWheel * drive;
+      const service = reversing ? 0 : clamp(input.brake, 0, 1) * spec.brakeForcePerWheel;
 
       wheels.forEach((w, i) => {
         ctrl.setWheelEngineForce(i, w.front ? 0 : engine);
         const handbrake = !w.front && input.handbrake ? spec.handbrakeForcePerWheel : 0;
         ctrl.setWheelBrake(i, service + handbrake);
-        ctrl.setWheelSteering(i, w.front ? clamp(input.steer, -1, 1) * spec.maxSteerRad : 0);
+        ctrl.setWheelSteering(i, w.front ? -clamp(input.steer, -1, 1) * spec.maxSteerRad : 0);
       });
 
       ctrl.updateVehicle(dt);
