@@ -2,6 +2,8 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import CITY_TEXT from '../../data/city.txt?raw';
 import VEHICLE_DATA from '../../data/vehicles.json';
 import BALANCE_DATA from '../../data/balance.json';
+import MISSION_DATA from '../../data/missions.json';
+import { parseMissions } from '../../src/missions/definitions';
 import { parseVehicleCatalog } from '../../src/vehicles/catalog';
 import { parseCityGrid } from '../../src/world/city-grid';
 import { buildCityLayout } from '../../src/world/city-layout';
@@ -46,7 +48,7 @@ describe('Fahndung im Spiel', () => {
   beforeAll(async () => {
     const catalog = parseVehicleCatalog(VEHICLE_DATA);
     const layout = buildCityLayout(parseCityGrid(CITY_TEXT));
-    game = await Game.create({ catalog, layout, balance: parseBalance(BALANCE_DATA), seed: 1 });
+    game = await Game.create({ catalog, layout, balance: parseBalance(BALANCE_DATA), missions: parseMissions(MISSION_DATA), seed: 1 });
     run(game, input, 0.2);
   });
 

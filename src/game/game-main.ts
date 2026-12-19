@@ -1,6 +1,8 @@
 import GUI from 'lil-gui';
 import VEHICLE_DATA from '../../data/vehicles.json';
 import BALANCE_DATA from '../../data/balance.json';
+import MISSION_DATA from '../../data/missions.json';
+import { parseMissions } from '../missions/definitions';
 import { parseBalance } from '../wanted/balance';
 import CITY_TEXT from '../../data/city.txt?raw';
 import { PHYSICS_DT } from '../physics/rapier';
@@ -27,7 +29,7 @@ export async function startGame(): Promise<void> {
   setText('start-btn', text('start.button'));
 
   const balance = parseBalance(BALANCE_DATA);
-  const game = await Game.create({ catalog, layout, balance });
+  const game = await Game.create({ catalog, layout, balance, missions: parseMissions(MISSION_DATA) });
   const maxStars = balance.wanted.maxStars;
   const wantedEl = document.getElementById('wanted')!;
   const sightEl = document.getElementById('sight')!;
@@ -36,9 +38,12 @@ export async function startGame(): Promise<void> {
   const arrestLabel = document.getElementById('arrest-label')!;
   const notice = document.getElementById('notice')!;
   arrestLabel.textContent = text('hud.arrest');
-  // Nach einer Festnahme kurz einblenden, dann wieder ausblenden.
+  const moneyEl = document.getElementById('money')!;
+  const missionEl = document.getElementById('mission')!;
+  // Nach einer Festnahme kurz einblenden, dann wieder ausblenden. Der Listener der Spielwelt
+  // läuft vorher und setzt den Abzug.
   game.arrestBus.on('player:arrested', () => {
-    notice.textContent = text('hud.arrested');
+    notice.textContent = text('hud.arrested', { penalty: game.lastArrestPenalty.toLocaleString('de-DE') });
     notice.hidden = false;
     window.setTimeout(() => (notice.hidden = true), 2500);
   });
@@ -108,6 +113,11 @@ export async function startGame(): Promise<void> {
     hud.textContent = game.mode === 'foot'
       ? text('hud.onFoot')
       : `${text('hud.inCar', { vehicle: text(`vehicle.${game.current!.spec.id}` as TextKey) })} · ${text('hud.speed', { speed: speed.toFixed(0) })}`;
+
+    moneyEl.textContent = text('hud.money', { money: Math.round(game.wallet.money).toLocaleString('de-DE') });
+    const objective = game.missionObjective();
+    missionEl.hidden = objective === undefined;
+    if (objective) missionEl.textContent = text(objective.key, objective.vars);
 
     const stars = game.wanted.stars;
     wantedEl.hidden = stars === 0;

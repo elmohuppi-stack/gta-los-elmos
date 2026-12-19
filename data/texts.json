@@ -20,5 +20,12 @@
   "wanted.stars": "Fahndung {stars}",
   "hud.sighted": "Sichtkontakt!",
   "hud.arrest": "Festnahme",
-  "hud.arrested": "Festgenommen. Neustart an der Startstraße."
+  "hud.arrested": "Festgenommen. {penalty} $ abgezogen. Neustart an der Startstraße.",
+  "hint.acceptMission": "E: Auftrag annehmen",
+  "hud.money": "{money} $",
+  "mission.offer": "Auftrag: Zum Auftraggeber, {distance} m",
+  "mission.steal": "Auftrag: Zielauto stehlen, {distance} m",
+  "mission.deliver": "Auftrag: Zur Werkstatt bringen, {distance} m",
+  "mission.done": "Auftrag erledigt: +{reward} $",
+  "mission.failed": "Auftrag fehlgeschlagen"
 }

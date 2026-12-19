@@ -5,6 +5,8 @@ import { parseVehicleCatalog } from '../../src/vehicles/catalog';
 import { parseCityGrid } from '../../src/world/city-grid';
 import { buildCityLayout } from '../../src/world/city-layout';
 import BALANCE_DATA from '../../data/balance.json';
+import MISSION_DATA from '../../data/missions.json';
+import { parseMissions } from '../../src/missions/definitions';
 import { parseBalance } from '../../src/wanted/balance';
 import { Game, ENTER_DISTANCE, type GameInput } from '../../src/game/game';
 import type { DriveInput, FootInput } from '../../src/engine/input';
@@ -61,7 +63,7 @@ describe('Spielzustand: Ein- und Aussteigen', () => {
   beforeAll(async () => {
     const catalog = parseVehicleCatalog(VEHICLE_DATA);
     const layout = buildCityLayout(parseCityGrid(CITY_TEXT));
-    game = await Game.create({ catalog, layout, balance: parseBalance(BALANCE_DATA), seed: 1 });
+    game = await Game.create({ catalog, layout, balance: parseBalance(BALANCE_DATA), missions: parseMissions(MISSION_DATA), seed: 1 });
     // Direkt neben den Kleinwagen am Rand der Straße stellen.
     game.teleportTo({ x: -114.5, z: -40, yaw: 0 });
     run(game, input, 0.2);
@@ -121,7 +123,7 @@ describe('Spielzustand: Ein- und Aussteigen', () => {
 describe('Spielzustand: Aufrichten', () => {
   it('richtet ein umgekipptes Auto mit R auf, ohne es zu versetzen', async () => {
     const catalog = parseVehicleCatalog(VEHICLE_DATA);
-    const game = await Game.create({ catalog, layout: buildCityLayout(parseCityGrid(CITY_TEXT)), balance: parseBalance(BALANCE_DATA), seed: 3 });
+    const game = await Game.create({ catalog, layout: buildCityLayout(parseCityGrid(CITY_TEXT)), balance: parseBalance(BALANCE_DATA), missions: parseMissions(MISSION_DATA), seed: 3 });
     const input = new TestInput();
     game.teleportTo({ x: -114.5, z: -40, yaw: 0 });
     run(game, input, 0.1);
@@ -149,7 +151,7 @@ describe('Spielzustand: Aufrichten', () => {
 describe('Spielzustand: Blick', () => {
   it('dreht die Figur zu Fuß und ignoriert Mausbewegung im Auto', async () => {
     const catalog = parseVehicleCatalog(VEHICLE_DATA);
-    const game = await Game.create({ catalog, layout: buildCityLayout(parseCityGrid(CITY_TEXT)), balance: parseBalance(BALANCE_DATA), seed: 2 });
+    const game = await Game.create({ catalog, layout: buildCityLayout(parseCityGrid(CITY_TEXT)), balance: parseBalance(BALANCE_DATA), missions: parseMissions(MISSION_DATA), seed: 2 });
     game.teleportTo({ x: -120, z: -100, yaw: 0 });
     const before = game.player.yaw;
     game.lookAround(100, 0);
