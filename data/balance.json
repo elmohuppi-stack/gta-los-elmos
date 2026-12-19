@@ -15,5 +15,21 @@
     "vehicleMaxKmh": 5,
     "vehicleMaxDistanceM": 6,
     "footMaxDistanceM": 8
+  },
+  "police": {
+    "patrolCount": 3,
+    "vehicleId": "limousine",
+    "color": "#2b5fa8",
+    "patrolKmh": 50,
+    "pursuitKmh": 120,
+    "sightDistanceM": 80,
+    "sightConeDeg": 120,
+    "sightIntervalS": 0.1,
+    "lookAheadS": 0.5,
+    "searchS": 10,
+    "spawnMinDistanceM": 150,
+    "spawnMaxDistanceM": 250,
+    "maxPursuers": 2,
+    "waypointReachedM": 8
   }
 }

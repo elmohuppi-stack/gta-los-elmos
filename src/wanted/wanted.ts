@@ -107,6 +107,15 @@ export class WantedSystem {
     }
   }
 
+  /** Setzt die Fahndung zurück, etwa nach einer Festnahme. Sendet `wanted:cleared`, wenn es welche gab. */
+  clear(): void {
+    if (this.stars === 0) return;
+    this.stars = 0;
+    this.decayAccumulator = 0;
+    this.secondsUnsighted = 0;
+    this.bus.emit('wanted:cleared', {});
+  }
+
   private raise(amount: number): void {
     this.stars = Math.min(this.balance.maxStars, this.stars + amount);
   }

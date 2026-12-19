@@ -35,9 +35,36 @@ export interface ArrestBalance {
   readonly footMaxDistanceM: number;
 }
 
+/** Werte der Streifen. Geschwindigkeiten in km/h, Abstände in m, Zeiten in s. */
+export interface PoliceBalance {
+  /** Anzahl Streifen, die immer auf ihren Routen fahren. */
+  readonly patrolCount: number;
+  /** Katalog-Fahrzeug, aus dem das Streifenauto gebaut wird. */
+  readonly vehicleId: string;
+  /** Lackfarbe des Streifenautos. */
+  readonly color: string;
+  readonly patrolKmh: number;
+  readonly pursuitKmh: number;
+  readonly sightDistanceM: number;
+  readonly sightConeDeg: number;
+  /** Abstand zwischen zwei Sichtprüfungen in s (Plan: höchstens 10-mal pro Sekunde). */
+  readonly sightIntervalS: number;
+  /** Vorausberechnung der Position des Spielers für die Verfolgung, in s. */
+  readonly lookAheadS: number;
+  /** Sekunden, die eine Streife zur letzten Position fährt, bevor sie zurückkehrt. */
+  readonly searchS: number;
+  readonly spawnMinDistanceM: number;
+  readonly spawnMaxDistanceM: number;
+  /** Höchstens so viele Streifen verfolgen gleichzeitig (1 Stern: 1, 2 und 3 Sterne: 2). */
+  readonly maxPursuers: number;
+  /** Abstand, ab dem eine Streife an einem Wegpunkt als angekommen gilt. */
+  readonly waypointReachedM: number;
+}
+
 export interface Balance {
   readonly wanted: WantedBalance;
   readonly arrest: ArrestBalance;
+  readonly police: PoliceBalance;
 }
 
 export class BalanceError extends Error {
@@ -61,13 +88,40 @@ const WANTED_FIELDS = [
 
 const ARREST_FIELDS = ['durationS', 'vehicleMaxKmh', 'vehicleMaxDistanceM', 'footMaxDistanceM'] as const;
 
+const POLICE_NUMBER_FIELDS = [
+  'patrolCount',
+  'patrolKmh',
+  'pursuitKmh',
+  'sightDistanceM',
+  'sightConeDeg',
+  'sightIntervalS',
+  'lookAheadS',
+  'searchS',
+  'spawnMinDistanceM',
+  'spawnMaxDistanceM',
+  'maxPursuers',
+  'waypointReachedM',
+] as const;
+
 /** Prüft die Fahndungswerte aus der JSON-Datei. Wirft mit Feldname bei Fehlern. */
 export function parseBalance(data: unknown): Balance {
-  if (!isRecord(data) || !isRecord(data.wanted) || !isRecord(data.arrest)) {
-    throw new BalanceError('Erwartet die Abschnitte „wanted“ und „arrest“.');
+  if (!isRecord(data) || !isRecord(data.wanted) || !isRecord(data.arrest) || !isRecord(data.police)) {
+    throw new BalanceError('Erwartet die Abschnitte „wanted“, „arrest“ und „police“.');
   }
   const wanted = data.wanted;
   const arrest = data.arrest;
+  const police = data.police;
+  for (const field of POLICE_NUMBER_FIELDS) {
+    if (!isFiniteNumber(police[field]) || police[field] < 0) {
+      throw new BalanceError(`police.${field} muss eine Zahl ≥ 0 sein.`);
+    }
+  }
+  if (typeof police.vehicleId !== 'string' || typeof police.color !== 'string') {
+    throw new BalanceError('police.vehicleId und police.color müssen Text sein.');
+  }
+  if (!((police.spawnMinDistanceM as number) < (police.spawnMaxDistanceM as number))) {
+    throw new BalanceError('police.spawnMinDistanceM muss kleiner als spawnMaxDistanceM sein.');
+  }
 
   for (const field of WANTED_FIELDS) {
     const value = wanted[field];
@@ -110,6 +164,22 @@ export function parseBalance(data: unknown): Balance {
       vehicleMaxKmh: num(arrest, 'vehicleMaxKmh'),
       vehicleMaxDistanceM: num(arrest, 'vehicleMaxDistanceM'),
       footMaxDistanceM: num(arrest, 'footMaxDistanceM'),
+    },
+    police: {
+      patrolCount: num(police, 'patrolCount'),
+      vehicleId: police.vehicleId as string,
+      color: police.color as string,
+      patrolKmh: num(police, 'patrolKmh'),
+      pursuitKmh: num(police, 'pursuitKmh'),
+      sightDistanceM: num(police, 'sightDistanceM'),
+      sightConeDeg: num(police, 'sightConeDeg'),
+      sightIntervalS: num(police, 'sightIntervalS'),
+      lookAheadS: num(police, 'lookAheadS'),
+      searchS: num(police, 'searchS'),
+      spawnMinDistanceM: num(police, 'spawnMinDistanceM'),
+      spawnMaxDistanceM: num(police, 'spawnMaxDistanceM'),
+      maxPursuers: num(police, 'maxPursuers'),
+      waypointReachedM: num(police, 'waypointReachedM'),
     },
   };
 }
