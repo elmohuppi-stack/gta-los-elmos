@@ -47,7 +47,7 @@ export function createArcadeVehicle(
       // Lenkung: Drehrate hängt von der Geschwindigkeit ab, damit das Auto im Stand nicht kreiselt.
       const speedFactor = clamp(Math.abs(fwd) / 10, 0, 1);
       const direction = fwd < 0 ? -1 : 1;
-      yaw += clamp(input.steer, -1, 1) * t.maxYawRateRad * speedFactor * direction * dt;
+      yaw -= clamp(input.steer, -1, 1) * t.maxYawRateRad * speedFactor * direction * dt;
 
       // Längsbewegung. Rückwärtsfahren ist nicht umgesetzt: Gas bei Rückwärtsfahrt bremst erst bis zum Stillstand.
       const sign = Math.sign(fwd);

@@ -1,0 +1,11 @@
+{
+  "theft": {
+    "id": "theft-sportwagen",
+    "giverKind": "garage",
+    "deliveryKind": "workshop",
+    "targetVehicleId": "sportwagen",
+    "rewardDollar": 1200,
+    "deliveryRadiusM": 10,
+    "deliveryMaxKmh": 10
+  }
+}

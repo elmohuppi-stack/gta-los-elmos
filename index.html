@@ -13,20 +13,36 @@
       #start p { color: #c8ccd6; }
       #start button { font: inherit; font-size: 18px; padding: 12px 24px; border: 0; border-radius: 6px; background: #f2b134; color: #1b1f2a; cursor: pointer; }
       #hud { position: fixed; left: 12px; bottom: 12px; font-size: 16px; background: rgba(0,0,0,0.45); padding: 8px 12px; border-radius: 6px; pointer-events: none; }
+      #hint { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); font-size: 18px; background: rgba(0,0,0,0.55); padding: 8px 14px; border-radius: 6px; pointer-events: none; white-space: nowrap; }
       #debug { position: fixed; right: 12px; top: 12px; font: 12px/1.5 ui-monospace, Menlo, monospace; background: rgba(0,0,0,0.6); padding: 8px 10px; border-radius: 6px; white-space: pre; pointer-events: none; }
+      #wanted { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); font-size: 20px; font-weight: 600; background: rgba(160,20,20,0.7); padding: 6px 14px; border-radius: 6px; pointer-events: none; }
+      #sight { position: fixed; top: 52px; left: 50%; transform: translateX(-50%); font-size: 16px; background: rgba(255,255,255,0.9); color: #1b1f2a; padding: 4px 12px; border-radius: 6px; pointer-events: none; }
+      #arrest { position: fixed; left: 50%; bottom: 120px; transform: translateX(-50%); width: 260px; background: rgba(0,0,0,0.55); padding: 6px; border-radius: 6px; pointer-events: none; }
+      #arrest-label { font-size: 14px; margin-bottom: 4px; }
+      #arrest-bar { height: 8px; background: #e0534a; border-radius: 4px; width: 0; }
+      #money { position: fixed; top: 12px; left: 16px; font-size: 20px; font-weight: 600; background: rgba(0,0,0,0.55); padding: 6px 12px; border-radius: 6px; pointer-events: none; }
+      #mission { position: fixed; top: 52px; left: 16px; font-size: 15px; background: rgba(255,255,255,0.9); color: #1b1f2a; padding: 4px 10px; border-radius: 6px; pointer-events: none; }
+      #notice { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; background: rgba(10,12,18,0.6); pointer-events: none; }
       [hidden] { display: none !important; }
     </style>
   </head>
   <body>
     <div id="start">
       <div class="panel">
-        <h1>Small City</h1>
-        <p>Arbeitstitel · Phase 0: Fahrzeug-Spike</p>
-        <p>WASD oder Pfeiltasten: fahren · Leertaste: Handbremse · R: zurücksetzen · T: Variante wechseln (A Raycast / B Arcade) · F3: Debug</p>
+        <h1 id="start-title">Small City</h1>
+        <p id="start-phase">Arbeitstitel · Phase 1: Spielbare Grundlage</p>
+        <p id="start-controls">WASD: gehen oder fahren · Maus: umsehen · Shift: rennen · Leertaste: springen oder Handbremse · E: ein- und aussteigen · R: Fahrzeug aufrichten · F3: Debug</p>
         <button id="start-btn">Klicken zum Starten</button>
       </div>
     </div>
     <div id="hud" hidden></div>
+    <div id="hint" hidden></div>
+    <div id="wanted" hidden></div>
+    <div id="sight" hidden></div>
+    <div id="arrest" hidden><div id="arrest-label"></div><div id="arrest-bar"></div></div>
+    <div id="notice" hidden></div>
+    <div id="money"></div>
+    <div id="mission" hidden></div>
     <div id="debug" hidden></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
