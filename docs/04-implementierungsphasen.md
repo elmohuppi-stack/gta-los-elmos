@@ -104,10 +104,10 @@ Bewusst **nicht** in dieser Phase: Verkehr, Passanten, Missions-Framework, Shop,
 - [x] Sichtprüfung mit Abstand, Sichtlinie und Sichtkegel, höchstens 10-mal pro Sekunde (Abschnitt 6.3). *Sichtlinie per Strahl über die Gebäude, im Spiel angeschlossen.*
 - [~] Abklingen, Wiedersehen, Versteck (Abschnitt 6.4). *Logik fertig und getestet, Versteck-Erkennung im Spiel fehlt.*
 - [ ] Straßensperre bei 3 Sternen.
-- [~] Festnahme mit Fortschrittsbalken und Folgen (Abschnitt 6.6). *Fortschritt, Balken im HUD und Rücksetzung zum Start sind da. Geldfolgen fehlen, mit dem Geldkonto.*
-- [ ] **Ein Auftrag, fest verdrahtet:** Auftraggeber-Punkt, bestimmtes Auto stehlen, zum Ziel bringen, Belohnung.
-- [ ] Geldkonto (ohne Shop).
-- [ ] HUD: Sterne, Sichtkontakt-Symbol, Festnahme-Balken, Geld, Zielmarker.
+- [x] Festnahme mit Fortschrittsbalken und Folgen (Abschnitt 6.6). *Fortschritt, Balken im HUD, Rücksetzung zum Start, 10 % Bargeldabzug (mind. 100 $) und Auftrag fehlgeschlagen.*
+- [x] **Ein Auftrag, fest verdrahtet:** Auftraggeber-Punkt, bestimmtes Auto stehlen, zum Ziel bringen, Belohnung. *`data/missions.json`, Zustandsautomat in `src/missions/theft-mission.ts`. Der Auftraggeber ist eine Garage, das Ziel eine Werkstatt.*
+- [~] Geldkonto (ohne Shop). *Startguthaben, Belohnung, Festnahme-Abzug und Anzeige sind da (`src/economy/wallet.ts`). Speichern und Ausgaben fehlen.*
+- [~] HUD: Sterne, Sichtkontakt-Symbol, Festnahme-Balken, Geld, Auftragsanzeige. *Zielmarker in der 3D-Ansicht fehlt, die Entfernung steht im Text.*
 - [ ] Audio-Grundlage: Sirene, Warnton bei Sichtkontakt, einfaches Motorgeräusch.
 - [~] `data/balance.json` mit allen Fahndungswerten, im Tuning-Panel änderbar. *Datei und Prüfung sind da (`src/wanted/balance.ts`). Tuning-Panel fehlt.*
 - [ ] Debug: Sichtkegel und Sichtlinien einblenden, Sterne setzen.
