@@ -97,21 +97,21 @@ Bewusst **nicht** in dieser Phase: Verkehr, Passanten, Missions-Framework, Shop,
 
 ### Arbeitspakete
 
-- [~] Fahndungszustand mit 0–3 Sternen und Ereignisbus (`crime:committed`, `police:lost-sight`, `player:arrested`). *Logik fertig: `src/wanted/wanted.ts`, `src/wanted/arrest.ts`, Bus in `src/engine/events.ts`, getestet. Noch nicht ans Spiel angeschlossen.*
-- [ ] Auslöser: Diebstahl (bemerkt durch Streife oder Alarmanlage), Kollision mit Polizei, Raserei (`03-plan.md`, Abschnitt 6.2).
-- [ ] Streifen patrouillieren auf festen Routen. Spawn-Regeln nach Abschnitt 6.5.
-- [ ] Polizei-Zustandsautomat: Patrouille, Verfolgung, Suche, Rückkehr (Abschnitt 6.4).
-- [ ] Sichtprüfung mit Abstand, Sichtlinie und Sichtkegel, höchstens 10-mal pro Sekunde (Abschnitt 6.3).
+- [x] Fahndungszustand mit 0–3 Sternen und Ereignisbus (`crime:committed`, `police:lost-sight`, `player:arrested`). *Logik in `src/wanted/`, Bus in `src/engine/events.ts`, im Spiel angeschlossen (`src/game/game.ts`).*
+- [~] Auslöser: Diebstahl (bemerkt durch Streife oder Alarmanlage), Kollision mit Polizei, Raserei (`03-plan.md`, Abschnitt 6.2). *Diebstahl, Raserei und Nähe zur Polizei sind angeschlossen. Echte Kollisionsereignisse fehlen: „Kollision“ ist bisher ein Abstand unter 3,5 m.*
+- [x] Streifen patrouillieren auf festen Routen. Spawn-Regeln nach Abschnitt 6.5 (`src/police/police-system.ts`). *Streifen setzen sich bei Stillstand zurück und auf die Route, wenn sie festhängen.*
+- [x] Polizei-Zustandsautomat: Patrouille, Verfolgung, Suche, Rückkehr (Abschnitt 6.4, `src/police/officer.ts`).
+- [x] Sichtprüfung mit Abstand, Sichtlinie und Sichtkegel, höchstens 10-mal pro Sekunde (Abschnitt 6.3). *Sichtlinie per Strahl über die Gebäude, im Spiel angeschlossen.*
 - [~] Abklingen, Wiedersehen, Versteck (Abschnitt 6.4). *Logik fertig und getestet, Versteck-Erkennung im Spiel fehlt.*
 - [ ] Straßensperre bei 3 Sternen.
-- [~] Festnahme mit Fortschrittsbalken und Folgen (Abschnitt 6.6). *Fortschritt und Auslöser fertig, Balken im HUD und Folgen fehlen.*
+- [~] Festnahme mit Fortschrittsbalken und Folgen (Abschnitt 6.6). *Fortschritt, Balken im HUD und Rücksetzung zum Start sind da. Geldfolgen fehlen, mit dem Geldkonto.*
 - [ ] **Ein Auftrag, fest verdrahtet:** Auftraggeber-Punkt, bestimmtes Auto stehlen, zum Ziel bringen, Belohnung.
 - [ ] Geldkonto (ohne Shop).
 - [ ] HUD: Sterne, Sichtkontakt-Symbol, Festnahme-Balken, Geld, Zielmarker.
 - [ ] Audio-Grundlage: Sirene, Warnton bei Sichtkontakt, einfaches Motorgeräusch.
 - [~] `data/balance.json` mit allen Fahndungswerten, im Tuning-Panel änderbar. *Datei und Prüfung sind da (`src/wanted/balance.ts`). Tuning-Panel fehlt.*
 - [ ] Debug: Sichtkegel und Sichtlinien einblenden, Sterne setzen.
-- [~] Tests: Fahndungslogik (Vitest), Polizei erreicht ein Ziel in Node. *Fahndungslogik getestet. Polizei-Bewegung fehlt noch.*
+- [~] Tests: Fahndungslogik (Vitest), Polizei erreicht ein Ziel in Node. *Fahndungslogik, Streifen und Lenkrichtung getestet. Eine Streife, die im Spiel ein Ziel erreicht, ist nur im Browser geprüft.*
 
 ### Exit-Kriterium (Vertical Slice)
 
