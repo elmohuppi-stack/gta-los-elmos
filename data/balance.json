@@ -31,5 +31,10 @@
     "spawnMaxDistanceM": 250,
     "maxPursuers": 2,
     "waypointReachedM": 8
+  },
+  "economy": {
+    "startMoney": 2000,
+    "arrestPercent": 0.1,
+    "arrestMinimum": 100
   }
 }

@@ -61,10 +61,20 @@ export interface PoliceBalance {
   readonly waypointReachedM: number;
 }
 
+/** Geld. Beträge in $ (fiktive Währung), Anteile als Zahl von 0 bis 1. */
+export interface EconomyBalance {
+  readonly startMoney: number;
+  /** Anteil des Bargelds, der bei einer Festnahme abgezogen wird. */
+  readonly arrestPercent: number;
+  /** Mindestbetrag des Abzugs bei einer Festnahme. */
+  readonly arrestMinimum: number;
+}
+
 export interface Balance {
   readonly wanted: WantedBalance;
   readonly arrest: ArrestBalance;
   readonly police: PoliceBalance;
+  readonly economy: EconomyBalance;
 }
 
 export class BalanceError extends Error {
@@ -105,8 +115,24 @@ const POLICE_NUMBER_FIELDS = [
 
 /** Prüft die Fahndungswerte aus der JSON-Datei. Wirft mit Feldname bei Fehlern. */
 export function parseBalance(data: unknown): Balance {
-  if (!isRecord(data) || !isRecord(data.wanted) || !isRecord(data.arrest) || !isRecord(data.police)) {
-    throw new BalanceError('Erwartet die Abschnitte „wanted“, „arrest“ und „police“.');
+  if (
+    !isRecord(data) ||
+    !isRecord(data.wanted) ||
+    !isRecord(data.arrest) ||
+    !isRecord(data.police) ||
+    !isRecord(data.economy)
+  ) {
+    throw new BalanceError('Erwartet die Abschnitte „wanted“, „arrest“, „police“ und „economy“.');
+  }
+  const economy = data.economy;
+  if (!isFiniteNumber(economy.startMoney) || economy.startMoney < 0) {
+    throw new BalanceError('economy.startMoney muss eine Zahl ≥ 0 sein.');
+  }
+  if (!isFiniteNumber(economy.arrestPercent) || economy.arrestPercent < 0 || economy.arrestPercent > 1) {
+    throw new BalanceError('economy.arrestPercent muss zwischen 0 und 1 liegen.');
+  }
+  if (!isFiniteNumber(economy.arrestMinimum) || economy.arrestMinimum < 0) {
+    throw new BalanceError('economy.arrestMinimum muss eine Zahl ≥ 0 sein.');
   }
   const wanted = data.wanted;
   const arrest = data.arrest;
@@ -180,6 +206,11 @@ export function parseBalance(data: unknown): Balance {
       spawnMaxDistanceM: num(police, 'spawnMaxDistanceM'),
       maxPursuers: num(police, 'maxPursuers'),
       waypointReachedM: num(police, 'waypointReachedM'),
+    },
+    economy: {
+      startMoney: economy.startMoney,
+      arrestPercent: economy.arrestPercent,
+      arrestMinimum: economy.arrestMinimum,
     },
   };
 }
