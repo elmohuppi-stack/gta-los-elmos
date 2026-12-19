@@ -97,21 +97,21 @@ Bewusst **nicht** in dieser Phase: Verkehr, Passanten, Missions-Framework, Shop,
 
 ### Arbeitspakete
 
-- [ ] Fahndungszustand mit 0–3 Sternen und Ereignisbus (`crime:committed`, `police:lost-sight`, `player:arrested`).
+- [~] Fahndungszustand mit 0–3 Sternen und Ereignisbus (`crime:committed`, `police:lost-sight`, `player:arrested`). *Logik fertig: `src/wanted/wanted.ts`, `src/wanted/arrest.ts`, Bus in `src/engine/events.ts`, getestet. Noch nicht ans Spiel angeschlossen.*
 - [ ] Auslöser: Diebstahl (bemerkt durch Streife oder Alarmanlage), Kollision mit Polizei, Raserei (`03-plan.md`, Abschnitt 6.2).
 - [ ] Streifen patrouillieren auf festen Routen. Spawn-Regeln nach Abschnitt 6.5.
 - [ ] Polizei-Zustandsautomat: Patrouille, Verfolgung, Suche, Rückkehr (Abschnitt 6.4).
 - [ ] Sichtprüfung mit Abstand, Sichtlinie und Sichtkegel, höchstens 10-mal pro Sekunde (Abschnitt 6.3).
-- [ ] Abklingen, Wiedersehen, Versteck (Abschnitt 6.4).
+- [~] Abklingen, Wiedersehen, Versteck (Abschnitt 6.4). *Logik fertig und getestet, Versteck-Erkennung im Spiel fehlt.*
 - [ ] Straßensperre bei 3 Sternen.
-- [ ] Festnahme mit Fortschrittsbalken und Folgen (Abschnitt 6.6).
+- [~] Festnahme mit Fortschrittsbalken und Folgen (Abschnitt 6.6). *Fortschritt und Auslöser fertig, Balken im HUD und Folgen fehlen.*
 - [ ] **Ein Auftrag, fest verdrahtet:** Auftraggeber-Punkt, bestimmtes Auto stehlen, zum Ziel bringen, Belohnung.
 - [ ] Geldkonto (ohne Shop).
 - [ ] HUD: Sterne, Sichtkontakt-Symbol, Festnahme-Balken, Geld, Zielmarker.
 - [ ] Audio-Grundlage: Sirene, Warnton bei Sichtkontakt, einfaches Motorgeräusch.
-- [ ] `data/balance.json` mit allen Fahndungswerten, im Tuning-Panel änderbar.
+- [~] `data/balance.json` mit allen Fahndungswerten, im Tuning-Panel änderbar. *Datei und Prüfung sind da (`src/wanted/balance.ts`). Tuning-Panel fehlt.*
 - [ ] Debug: Sichtkegel und Sichtlinien einblenden, Sterne setzen.
-- [ ] Tests: Fahndungslogik (Vitest), Polizei erreicht ein Ziel in Node.
+- [~] Tests: Fahndungslogik (Vitest), Polizei erreicht ein Ziel in Node. *Fahndungslogik getestet. Polizei-Bewegung fehlt noch.*
 
 ### Exit-Kriterium (Vertical Slice)
 

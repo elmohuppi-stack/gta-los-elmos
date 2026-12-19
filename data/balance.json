@@ -1,0 +1,19 @@
+{
+  "wanted": {
+    "maxStars": 3,
+    "repeatCooldownS": 10,
+    "theftAlarmChance": 0.3,
+    "policeCollisionMinKmh": 20,
+    "speedingThresholdKmh": 90,
+    "speedingSightS": 2,
+    "decayDelayS": 5,
+    "decayIntervalS": 15,
+    "hiddenDecayIntervalS": 5
+  },
+  "arrest": {
+    "durationS": 3,
+    "vehicleMaxKmh": 5,
+    "vehicleMaxDistanceM": 6,
+    "footMaxDistanceM": 8
+  }
+}
