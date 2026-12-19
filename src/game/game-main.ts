@@ -175,6 +175,13 @@ function setupDevTools(game: Game, layout: ReturnType<typeof buildCityLayout>): 
       const place = layout.places[index];
       if (place) game.teleportTo(streetSpotNearPlace(place));
     });
+  // Fahndung und Geld testen, ohne erst zu stehlen oder zu spielen.
+  const cheats = { sterne: game.wanted.stars, geld: () => game.wallet.add(1000) };
+  gui
+    .add(cheats, 'sterne', 0, game.balance.wanted.maxStars, 1)
+    .name('Sterne setzen')
+    .onChange((value: number) => game.wanted.setStars(value));
+  gui.add(cheats, 'geld').name('+1.000 $');
   gui.close();
 
   (window as unknown as { smallCityDebug: unknown }).smallCityDebug = {

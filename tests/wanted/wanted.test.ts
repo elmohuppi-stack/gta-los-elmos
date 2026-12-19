@@ -123,4 +123,19 @@ describe('Fahndung', () => {
       expect(log.filter((e) => e.type === 'police:lost-sight')).toHaveLength(1);
     });
   });
+
+  it('setStars begrenzt auf 0 bis maxStars und meldet die Änderung', () => {
+    const bus = new EventBus<WantedEvents>();
+    const changed: number[] = [];
+    bus.on('wanted:changed', (e) => changed.push(e.stars));
+    const max = parseBalance(BALANCE_DATA).wanted.maxStars;
+    const w = new WantedSystem(parseBalance(BALANCE_DATA).wanted, bus);
+    w.setStars(9);
+    expect(w.stars).toBe(max);
+    w.setStars(-2);
+    expect(w.stars).toBe(0);
+    // Erst der Wert nach oben, dann der Abbau auf 0. Gleiche Werte melden nichts.
+    w.setStars(0);
+    expect(changed).toEqual([max]);
+  });
 });

@@ -107,6 +107,20 @@ export class WantedSystem {
     }
   }
 
+  /**
+   * Setzt die Sterne direkt, nur für Entwicklung (Plan Abschnitt 11, Debug-Befehle). Der Wert
+   * wird auf 0 bis maxStars begrenzt. Der Abbau zählt danach neu.
+   */
+  setStars(stars: number): void {
+    const next = Math.min(this.balance.maxStars, Math.max(0, Math.round(stars)));
+    if (next === this.stars) return;
+    this.stars = next;
+    this.decayAccumulator = 0;
+    this.secondsUnsighted = 0;
+    if (next === 0) this.bus.emit('wanted:cleared', {});
+    else this.bus.emit('wanted:changed', { stars: next });
+  }
+
   /** Setzt die Fahndung zurück, etwa nach einer Festnahme. Sendet `wanted:cleared`, wenn es welche gab. */
   clear(): void {
     if (this.stars === 0) return;
