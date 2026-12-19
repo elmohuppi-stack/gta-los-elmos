@@ -1,5 +1,7 @@
 import GUI from 'lil-gui';
 import VEHICLE_DATA from '../../data/vehicles.json';
+import BALANCE_DATA from '../../data/balance.json';
+import { parseBalance } from '../wanted/balance';
 import CITY_TEXT from '../../data/city.txt?raw';
 import { PHYSICS_DT } from '../physics/rapier';
 import { FixedStepLoop } from '../engine/fixed-step-loop';
@@ -24,7 +26,22 @@ export async function startGame(): Promise<void> {
   setText('start-controls', text('start.controls'));
   setText('start-btn', text('start.button'));
 
-  const game = await Game.create(catalog, layout);
+  const balance = parseBalance(BALANCE_DATA);
+  const game = await Game.create({ catalog, layout, balance });
+  const maxStars = balance.wanted.maxStars;
+  const wantedEl = document.getElementById('wanted')!;
+  const sightEl = document.getElementById('sight')!;
+  const arrestEl = document.getElementById('arrest')!;
+  const arrestBar = document.getElementById('arrest-bar')!;
+  const arrestLabel = document.getElementById('arrest-label')!;
+  const notice = document.getElementById('notice')!;
+  arrestLabel.textContent = text('hud.arrest');
+  // Nach einer Festnahme kurz einblenden, dann wieder ausblenden.
+  game.arrestBus.on('player:arrested', () => {
+    notice.textContent = text('hud.arrested');
+    notice.hidden = false;
+    window.setTimeout(() => (notice.hidden = true), 2500);
+  });
   const view = createGameView(document.body, game, layout);
   view.resize();
   window.addEventListener('resize', () => view.resize());
@@ -91,6 +108,17 @@ export async function startGame(): Promise<void> {
     hud.textContent = game.mode === 'foot'
       ? text('hud.onFoot')
       : `${text('hud.inCar', { vehicle: text(`vehicle.${game.current!.spec.id}` as TextKey) })} · ${text('hud.speed', { speed: speed.toFixed(0) })}`;
+
+    const stars = game.wanted.stars;
+    wantedEl.hidden = stars === 0;
+    wantedEl.textContent = text('wanted.stars', {
+      stars: '★'.repeat(stars) + '☆'.repeat(maxStars - stars),
+    });
+    sightEl.hidden = stars === 0 || !game.report.sighted;
+    sightEl.textContent = text('hud.sighted');
+    const arrestProgress = game.arrest.progress();
+    arrestEl.hidden = arrestProgress === 0;
+    arrestBar.style.width = `${(arrestProgress * 100).toFixed(0)}%`;
 
     const hintKey = paused ? undefined : game.hint();
     hint.textContent = hintKey ? text(hintKey) : '';

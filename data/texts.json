@@ -16,5 +16,9 @@
   "place.apartment": "Apartment",
   "place.workshop": "Werkstatt",
   "place.gas-station": "Tankstelle",
-  "place.police-station": "Polizeistation"
+  "place.police-station": "Polizeistation",
+  "wanted.stars": "Fahndung {stars}",
+  "hud.sighted": "Sichtkontakt!",
+  "hud.arrest": "Festnahme",
+  "hud.arrested": "Festgenommen. Neustart an der Startstraße."
 }

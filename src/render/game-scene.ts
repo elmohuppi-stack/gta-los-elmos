@@ -62,6 +62,12 @@ export function createGameView(container: HTMLElement, game: Game, layout: CityL
     return mesh;
   });
 
+  const policeMeshes = game.policeCars.map((v) => {
+    const mesh = buildVehicleModel(v.spec);
+    scene.add(mesh);
+    return mesh;
+  });
+
   const player: PlayerModel = buildPlayerModel();
   scene.add(player.group);
 
@@ -76,12 +82,15 @@ export function createGameView(container: HTMLElement, game: Game, layout: CityL
     renderer,
     sync(g, dt) {
       time += dt;
-      g.vehicles.forEach((v, i) => {
-        const t = v.driver.body.translation();
-        const r = v.driver.body.rotation();
-        vehicleMeshes[i].position.set(t.x, t.y, t.z);
-        vehicleMeshes[i].quaternion.set(r.x, r.y, r.z, r.w);
-      });
+      const place = (list: typeof g.vehicles, meshes: THREE.Group[]) =>
+        list.forEach((v, i) => {
+          const t = v.driver.body.translation();
+          const r = v.driver.body.rotation();
+          meshes[i].position.set(t.x, t.y, t.z);
+          meshes[i].quaternion.set(r.x, r.y, r.z, r.w);
+        });
+      place(g.vehicles, vehicleMeshes);
+      place(g.policeCars, policeMeshes);
 
       const p = g.player.position();
       const speed = Math.hypot(p.x - lastPos.x, p.z - lastPos.z) / Math.max(dt, 1e-3);
