@@ -71,6 +71,27 @@ export function createGameView(container: HTMLElement, game: Game, layout: CityL
   const player: PlayerModel = buildPlayerModel();
   scene.add(player.group);
 
+  // Markierung des Auftrags: eine helle Säule mit Ring am Boden. Sie ist nur sichtbar, wenn
+  // der Auftrag einen Ort oder ein Auto zeigt.
+  const markerMaterial = new THREE.MeshBasicMaterial({
+    color: 0xffd43b,
+    transparent: true,
+    opacity: 0.35,
+    depthWrite: false,
+  });
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 40, 16, 1, true), markerMaterial);
+  beam.position.y = 20;
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(3.5, 4.2, 32),
+    new THREE.MeshBasicMaterial({ color: 0xffd43b, side: THREE.DoubleSide }),
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.15;
+  const marker = new THREE.Group();
+  marker.add(beam, ring);
+  marker.visible = false;
+  scene.add(marker);
+
   let lastMode = game.mode;
   let snapped = false;
   let lastPos = game.player.position();
@@ -100,6 +121,10 @@ export function createGameView(container: HTMLElement, game: Game, layout: CityL
       player.group.position.set(p.x, p.y - FOOT_HEIGHT, p.z);
       player.group.rotation.set(0, g.player.yaw, 0);
       posePlayer(player, { speed, airborne: !g.player.grounded, phase, time });
+
+      const target = g.missionMarker();
+      marker.visible = target !== undefined;
+      if (target) marker.position.set(target.x, 0, target.z);
 
       sun.position.set(p.x + 40, p.y + 80, p.z + 20);
       sun.target.position.set(p.x, p.y, p.z);

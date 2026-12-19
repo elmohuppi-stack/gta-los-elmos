@@ -112,6 +112,18 @@ describe('Diebstahl-Auftrag im Spiel', () => {
     expect(game.wallet.money).toBe(start + parseMissions(MISSION_DATA).theft.rewardDollar);
   });
 
+  it('zeigt die Markierung zuerst am Auftraggeber, dann am Zielauto, dann an der Werkstatt', () => {
+    expect(game.missionMarker()).toEqual({ x: game.giverSpot.x, z: game.giverSpot.z });
+    game.teleportTo(game.giverSpot);
+    run(game, input, 0.2);
+    input.interact = true;
+    run(game, input, DT);
+    const t = game.missionVehicle.driver.body.translation();
+    expect(game.missionMarker()).toEqual({ x: t.x, z: t.z });
+    game.mission.enteredVehicle(true);
+    expect(game.missionMarker()).toEqual({ x: game.deliverySpot.x, z: game.deliverySpot.z });
+  });
+
   it('schlägt bei Festnahme fehl und zieht Bargeld ab', () => {
     const { arrestPercent, arrestMinimum } = parseBalance(BALANCE_DATA).economy;
     game.teleportTo(game.giverSpot);

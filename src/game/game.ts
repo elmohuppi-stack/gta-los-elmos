@@ -109,7 +109,8 @@ export class Game {
   lastArrestPenalty = 0;
 
   private readonly police: PoliceSystem;
-  private readonly balance: Balance;
+  /** Die Balance des Spiels, auch für die Entwicklungswerkzeuge. */
+  readonly balance: Balance;
   private readonly rng: () => number;
   private prevX: number;
   private prevZ: number;
@@ -315,6 +316,20 @@ export class Game {
         return { key: 'mission.done', vars: { reward: m.def.rewardDollar } };
       case 'failed':
         return { key: 'mission.failed', vars: {} };
+    }
+  }
+
+  /** Wohin der Auftrag den Spieler gerade schickt, für die Markierung in der Welt. */
+  missionMarker(): { x: number; z: number } | undefined {
+    switch (this.mission.stage) {
+      case 'offer':
+        return { x: this.giverSpot.x, z: this.giverSpot.z };
+      case 'steal':
+        return this.missionPosition();
+      case 'deliver':
+        return { x: this.deliverySpot.x, z: this.deliverySpot.z };
+      default:
+        return undefined;
     }
   }
 
